@@ -1,0 +1,124 @@
+/* ================================================
+   🌑 ENTRADA.CSS — ESTILO NEÓN PRO PARA NEOPARK
+   Mismo estilo que usuarios, salida y dashboard
+================================================ */
+
+/* Fondo general */
+.root, .borderpane {
+    -fx-background-color: linear-gradient(to bottom right, #0d0d0f, #1a1a1c, #141416);
+}
+
+/* =========================================
+   🔵 TOP BAR
+========================================= */
+.topbar, .top {
+    -fx-background-color: linear-gradient(to right, #000000, #050506, #0d0d11);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 16, 0.3, 0, 4);
+}
+
+.topbar-title {
+    -fx-text-fill: #4da3ff;
+    -fx-font-size: 26;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   🔵 CARD 3D (Contenedor de contador)
+========================================= */
+.card3D {
+    -fx-background-color: linear-gradient(to bottom, #1a1c1f, #202225, #18191b);
+    -fx-background-radius: 20;
+    -fx-padding: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: rgba(77,163,255,0.15);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 22, 0.3, 0, 6);
+
+    /* 🔥 FIX REAL — limitar ancho del recuadro */
+    -fx-max-width: 550;
+    -fx-pref-width: 550;
+}
+
+.cardTitle {
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4da3ff;
+}
+
+/* =========================================
+   🔵 TEXTFIELDS
+========================================= */
+.text-field {
+    -fx-background-color: #141418;
+    -fx-text-fill: white;
+    -fx-padding: 10 12;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(77,163,255,0.25);
+    -fx-border-width: 1.2;
+}
+
+.text-field:focused {
+    -fx-border-color: #4da3ff;
+    -fx-effect: dropshadow(gaussian, #1a75ff, 8, 0.2, 0, 0);
+}
+
+/* =========================================
+   🔵 COMBOBOX
+========================================= */
+.combo-box {
+    -fx-background-color: #141418;
+    -fx-text-fill: white;
+    -fx-padding: 8 10;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(77,163,255,0.25);
+}
+
+.combo-box:focused {
+    -fx-border-color: #4da3ff;
+    -fx-effect: dropshadow(gaussian, #1a75ff, 8, 0.2, 0, 0);
+}
+
+/* =========================================
+   🔵 BOTÓN PRINCIPAL (Registrar Entrada)
+========================================= */
+.btnPrimary {
+    -fx-background-color: linear-gradient(to bottom, #007bff, #0056d6);
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 12 25;
+    -fx-effect: dropshadow(gaussian, rgba(0,150,255,0.55), 14, 0.5, 0, 0);
+}
+
+.btnPrimary:hover {
+    -fx-background-color: linear-gradient(to bottom, #1e90ff, #00c6ff);
+    -fx-effect: dropshadow(gaussian, rgba(0,200,255,0.95), 22, 0.8, 0, 0);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-cursor: hand;
+}
+
+/* =========================================
+   ⬅ BOTÓN ATRÁS (Outline Azul Neón)
+========================================= */
+.btnBack {
+    -fx-background-color: transparent;
+    -fx-text-fill: #4da3ff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #4da3ff;
+    -fx-border-width: 1.5;
+}
+
+.btnBack:hover {
+    -fx-background-color: rgba(0, 80, 255, 0.20);
+    -fx-text-fill: white;
+    -fx-border-color: #00b7ff;
+    -fx-effect: dropshadow(gaussian, #009dff, 18, 0.6, 0, 0);
+    -fx-cursor: hand;
+}

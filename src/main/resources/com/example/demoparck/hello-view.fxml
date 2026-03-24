@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demoparck.HelloController"
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: linear-gradient(to bottom right, #e3f2fd, #bbdefb);">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color:#0059ff; -fx-padding:18;">
+            <Label text="🏢  NeoPark — Sistema de Gestión"
+                   style="-fx-text-fill:white; -fx-font-size:22; -fx-font-weight:bold;"/>
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <VBox alignment="CENTER" spacing="30" padding="30">
+
+            <!-- TARJETA 3D -->
+            <VBox spacing="15" alignment="CENTER" styleClass="card3D">
+
+                <Label text="Bienvenido a NeoPark"
+                       style="-fx-font-size:26; -fx-font-weight:bold; -fx-text-fill:#0d47a1;"/>
+
+                <Label text="Sistema avanzado para la gestión de parqueaderos."
+                       style="-fx-font-size:15; -fx-text-fill:#37474f;"/>
+
+                <ImageView fitHeight="90" fitWidth="90" preserveRatio="true">
+                    <image>
+                        <Image>
+                            <url>@com/example/demoparck/styles/img/login-icon.png</url>
+                        </Image>
+                    </image>
+                </ImageView>
+
+
+                <Label text="Elija una opción para continuar"
+                       style="-fx-font-size:16; -fx-text-fill:#455a64;"/>
+
+                <!-- BOTONES DE ACCESO -->
+                <HBox spacing="20" alignment="CENTER">
+                    <Button text="Ir al Login" onAction="#goLogin" styleClass="btnPrimary"/>
+                    <Button text="Salir" onAction="#exitApp" styleClass="btnExit"/>
+                </HBox>
+
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720" prefWidth="1280"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demoparck.controllers.DashboardController">
+
+    <!-- 🟦 BARRA SUPERIOR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #000066; -fx-padding: 18;">
+
+            <!-- LOGO -->
+            <ImageView fitHeight="71" fitWidth="66" preserveRatio="true">
+                <image>
+                    <Image url="@img/neo%20park.png"/>
+                </image>
+            </ImageView>
+
+            <!-- TEXTO NEOPARK -->
+            <Label text="  NeoPark "
+                   style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;">
+                <padding>
+                    <Insets left="9"/>
+                </padding>
+            </Label>
+
+            <!-- SEPARADOR PARA EMPUJAR EL BOTÓN A LA DERECHA -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- 🔴 BOTÓN SALIR -->
+            <Button text="Salir"
+                    onAction="#salirDelSistema"
+                    styleClass="btnExit"
+                    prefWidth="110"/>
+        </HBox>
+    </top>
+
+    <!-- ===========================
+         CONTENIDO SIN SCROLL
+    ============================ -->
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="18" style="-fx-background-color: black;">
+            <padding>
+                <Insets top="25" left="40" right="40"/>
+            </padding>
+
+            <!-- ===========================
+                 TARJETAS
+            ============================ -->
+            <HBox alignment="CENTER" spacing="40">
+
+                <VBox fx:id="cardTotales" alignment="CENTER" styleClass="card"
+                      prefWidth="220" prefHeight="105">
+                    <Label styleClass="card-title" text="Cupos Totales"/>
+                    <Label fx:id="lblCuposTotales" styleClass="card-number" text="25"/>
+                </VBox>
+
+                <VBox fx:id="cardOcupados" alignment="CENTER" styleClass="card"
+                      prefWidth="220" prefHeight="105">
+                    <Label styleClass="card-title" text="Ocupados"/>
+                    <Label fx:id="lblOcupados" styleClass="card-number" text="4"/>
+                </VBox>
+
+                <VBox fx:id="cardDisponibles" alignment="CENTER" styleClass="card"
+                      prefWidth="220" prefHeight="105">
+                    <Label styleClass="card-title" text="Disponibles"/>
+                    <Label fx:id="lblDisponibles" styleClass="card-number" text="21"/>
+                </VBox>
+
+                <VBox fx:id="cardPromedio" alignment="CENTER" styleClass="card"
+                      prefWidth="220" prefHeight="105">
+                    <Label styleClass="card-title" text="Promedio Estadia"/>
+                    <Label fx:id="lblPromedioEstadia" styleClass="card-number" text="0 min"/>
+                    <ComboBox fx:id="cbRangoPromedio" prefWidth="140" promptText="Rango"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- ===========================
+                 BOTONES DE ACCIÓN
+            ============================ -->
+            <HBox alignment="CENTER" spacing="25" style="-fx-padding: 8 0 8 0;">
+                <Button fx:id="btnEntrada" onAction="#irEntrada" styleClass="btnPrimary" text="Entrada Vehículo"/>
+                <Button fx:id="btnSalida" onAction="#irSalida" styleClass="btnPrimary" text="Salida Vehículo"/>
+                <Button fx:id="btnUsuarios" onAction="#irUsuarios" styleClass="btnPrimary" text="Usuarios"/>
+                <Button fx:id="btnReportes" onAction="#irReportes" styleClass="btnPrimary" text="Reportes"/>
+                <Button fx:id="btnParqueadero" onAction="#irParqueadero" styleClass="btnPrimary" text="Estado del Parqueadero"/>
+            </HBox>
+
+            <!-- ===========================
+                 MAPAS
+            ============================ -->
+            <HBox alignment="CENTER" spacing="60">
+
+                <VBox alignment="CENTER" prefWidth="420" prefHeight="290"
+                      spacing="20" styleClass="card3D">
+                    <Label styleClass="card-title" text="Mapa – Carros"/>
+                    <GridPane fx:id="gridCarros" alignment="CENTER" hgap="14" vgap="14"/>
+                </VBox>
+
+                <VBox alignment="CENTER" prefWidth="420" prefHeight="290"
+                      spacing="20" styleClass="card3D">
+                    <Label styleClass="card-title" text="Mapa – Motos"/>
+                    <GridPane fx:id="gridMotos" alignment="CENTER" hgap="14" vgap="14"/>
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700" prefWidth="1100" stylesheets="@css/neopark-reportes.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demoparck.controllers.ReportesController">
+
+    <!-- =====================================================
+         🔵 BARRA SUPERIOR
+         ===================================================== -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #000066;" styleClass="header-bar">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <!-- LOGO -->
+            <ImageView fitHeight="62" fitWidth="69" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@img/neo%20park.png" />
+                </image>
+            </ImageView>
+
+            <!-- TÍTULO -->
+            <Label styleClass="header-title" text="Reportes del Parqueadero" textFill="#00bfff">
+                <font>
+                    <Font name="Segoe UI Black" size="24.0" />
+                </font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- BOTÓN ATRÁS -->
+            <Button onAction="#volverAlDashboard" styleClass="btnPrimaryBack" text="← Atrás" textFill="#0095ff">
+            <font>
+               <Font name="Copperplate Gothic Bold" size="18.0" />
+            </font></Button>
+        </HBox>
+    </top>
+
+
+    <!-- =====================================================
+         🔽 CONTENIDO CON SCROLL
+         ===================================================== -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent;" vbarPolicy="AS_NEEDED">
+            <content>
+
+                <VBox alignment="TOP_CENTER" spacing="25" style="-fx-background-color: black;">
+                    <padding>
+                        <Insets bottom="30" left="30" right="30" top="30" />
+                    </padding>
+
+                    <!-- =====================================================
+                         📌 FILA 1 – CARDS RESUMEN BÁSICO
+                         ===================================================== -->
+                    <HBox alignment="CENTER" spacing="20">
+
+                        <VBox prefWidth="260" styleClass="card3D">
+                            <Label styleClass="cardTitle" text="Total Recaudado (rango)" textFill="WHITE" />
+                            <Label fx:id="lblTotalRecaudo" styleClass="cardValue" textFill="WHITE" />
+                        </VBox>
+
+                        <VBox prefWidth="260" styleClass="card3D">
+                            <Label styleClass="cardTitle" text="Vehículos Atendidos (rango)" textFill="WHITE" />
+                            <Label fx:id="lblVehiculos" styleClass="cardValue" textFill="WHITE" />
+                        </VBox>
+
+                        <VBox prefWidth="260" styleClass="card3D">
+                            <Label styleClass="cardTitle" text="Promedio por Vehículo" textFill="WHITE" />
+                            <Label fx:id="lblPromedio" styleClass="cardValue" textFill="WHITE" />
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- =====================================================
+                         📌 FILA 2 – ESTADÍSTICAS AVANZADAS
+                         ===================================================== -->
+                    <HBox alignment="CENTER" spacing="20">
+
+                        <VBox prefWidth="240" styleClass="card3D">
+                            <Label styleClass="cardTitle" text="Total Generado" textFill="WHITE" />
+                            <Label fx:id="lblTotalGenerado" styleClass="cardValue" textFill="WHITE" />
+                        </VBox>
+
+                        <VBox prefWidth="240" styleClass="card3D">
+                            <Label styleClass="cardTitle" text="Tipo más frecuente" textFill="WHITE" />
+                            <Label fx:id="lblTipoFrecuente" styleClass="cardValue" textFill="WHITE" />
+                        </VBox>
+
+                        <VBox prefWidth="240" styleClass="card3D">
+                            <Label styleClass="cardTitle" text="Promedio de tiempo" textFill="WHITE" />
+                            <Label fx:id="lblPromedioTiempo" styleClass="cardValue" textFill="WHITE" />
+                        </VBox>
+
+                        <VBox prefWidth="240" styleClass="card3D">
+                            <Label styleClass="cardTitle" text="Placa más frecuente" textFill="WHITE" />
+                            <Label fx:id="lblPlacaFrecuente" styleClass="cardValue" textFill="WHITE" />
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- =====================================================
+                         📌 FILTROS + EXPORTAR
+                         ===================================================== -->
+                    <HBox alignment="CENTER_LEFT" spacing="20">
+                        <padding>
+                            <Insets bottom="10" left="10" right="10" top="10" />
+                        </padding>
+
+                        <VBox spacing="5">
+                            <Label text="Fecha Inicio:" textFill="WHITE" />
+                            <DatePicker fx:id="fechaInicio" styleClass="date-picker" />
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Fecha Fin:" textFill="WHITE" />
+                            <DatePicker fx:id="fechaFin" styleClass="date-picker" />
+                        </VBox>
+
+                        <Button onAction="#buscarReportes" styleClass="btnPrimary" text="Buscar" />
+
+                        <MenuButton styleClass="btnGreen" text="Exportar">
+                            <items>
+                                <MenuItem onAction="#exportarExcel" text="Exportar Excel" />
+                            </items>
+                        </MenuButton>
+                    </HBox>
+
+                    <!-- =====================================================
+                         📌 FILA 3 – GRÁFICOS
+                         ===================================================== -->
+                    <HBox alignment="CENTER" spacing="20">
+
+                        <BarChart fx:id="barChart" prefHeight="300" prefWidth="450" style="-fx-background-color: #999999;" title="Carros y motos: Dentro vs Salidos (rango)">
+                            <xAxis>
+                                <CategoryAxis label="Tipo" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Cantidad" />
+                            </yAxis>
+                        </BarChart>
+
+                        <LineChart fx:id="lineChart" prefHeight="300" prefWidth="450" style="-fx-background-color: #999999;" title="Vehículos por día">
+                            <xAxis>
+                                <CategoryAxis label="Fecha" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Vehículos" />
+                            </yAxis>
+                        </LineChart>
+
+                    </HBox>
+
+                    <!-- =====================================================
+                         📌 FILA 4 – MÁS GRÁFICOS
+                         ===================================================== -->
+                    <HBox alignment="CENTER" spacing="20">
+
+                        <BarChart fx:id="graficoGanancias" prefHeight="280" prefWidth="450" style="-fx-background-color: #999999;" title="Ingresos por día">
+                            <xAxis>
+                                <CategoryAxis label="Fecha" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Total" />
+                            </yAxis>
+                        </BarChart>
+
+                        <VBox prefWidth="450" spacing="10" style="-fx-background-color: #999999;">
+                            <Label styleClass="chart-subtitle" text="Distribución por tipo" />
+                            <PieChart fx:id="pieVehiculos" prefHeight="260" prefWidth="420" />
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- =====================================================
+                         📌 FILA 5 – TABLA
+                         ===================================================== -->
+                    <VBox prefHeight="250" styleClass="card3D">
+                        <TableView fx:id="tablaReportes" prefHeight="220">
+                            <columns>
+                                <TableColumn fx:id="colPlaca" prefWidth="150" text="Placa" />
+                                <TableColumn fx:id="colEntrada" prefWidth="220" text="Entrada" />
+                                <TableColumn fx:id="colSalida" prefWidth="220" text="Salida" />
+                                <TableColumn fx:id="colTotal" prefWidth="120" text="Valor" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

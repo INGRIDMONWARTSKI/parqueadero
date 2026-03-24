@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="720" prefWidth="1280"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demoparck.controllers.EntradaController"
+            style="-fx-background-color: black;">
+
+    <!-- 🔵 TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #000066; -fx-padding: 22 30;">
+            <ImageView fitHeight="70" fitWidth="75" preserveRatio="true">
+                <image><Image url="@img/neo%20park.png"/></image>
+            </ImageView>
+
+            <Label text="NeoPark – Registrar Entrada"
+                   style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- ⭐ CENTRO -->
+    <center>
+        <StackPane alignment="TOP_CENTER" style="-fx-background-color: black;">
+            <VBox alignment="TOP_CENTER" spacing="35">
+                <padding><Insets top="40" bottom="40"/></padding>
+
+                <Label text="Registrar Entrada"
+                       style="-fx-font-size: 36; -fx-font-weight: bold; -fx-text-fill:#0d47a1;"/>
+
+                <!-- ⭐ CONTENEDOR ANGOSTO (AQUÍ VA LA CLASE) -->
+                <VBox alignment="TOP_CENTER"
+                      spacing="25"
+                      prefWidth="550"
+                      maxWidth="550"
+                      styleClass="card3D">
+
+                    <!-- 🔷 CARD DEL CONTADOR -->
+                    <VBox spacing="10" styleClass="card3D">
+                        <Label text="Tiempo transcurrido"
+                               style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill:#4da3ff;"/>
+                        <Label fx:id="lblContador"
+                               style="-fx-font-size:28; -fx-font-weight: bold; -fx-text-fill:#0d47a1;"
+                               text="0 min - $0"/>
+                    </VBox>
+
+                    <!-- 🔷 FORMULARIO -->
+                    <VBox spacing="18">
+                        <Label text="Placa:"
+                               style="-fx-font-size:16; -fx-font-weight: bold; -fx-text-fill:#0067ff;"/>
+                        <TextField fx:id="txtPlaca" styleClass="text-field" promptText="Ingrese placa"/>
+
+                        <Label text="Tipo de Vehículo:"
+                               style="-fx-font-size:16; -fx-font-weight: bold; -fx-text-fill:#0067ff;"/>
+                        <ComboBox fx:id="cmbTipoVehiculo" styleClass="combo-box">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Carro"/>
+                                    <String fx:value="Moto"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <Label text="Fecha y Hora:"
+                               style="-fx-font-size:16; -fx-font-weight: bold; -fx-text-fill:#0067ff;"/>
+                        <TextField fx:id="txtFechaHora" editable="false" styleClass="text-field"/>
+                    </VBox>
+
+                    <!-- BOTÓN REGISTRAR -->
+                    <Button text="Registrar Entrada"
+                            prefWidth="300"
+                            styleClass="btnPrimary"
+                            onAction="#registrarEntrada"/>
+
+                    <!-- BOTÓN ATRÁS -->
+                    <Button text="⟵  Atrás"
+                            prefWidth="200"
+                            styleClass="btnBack"
+                            onAction="#volverAlDashboard"/>
+
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

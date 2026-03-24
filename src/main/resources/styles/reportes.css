@@ -1,0 +1,109 @@
+/* ============================================================
+   📊 SOLUCIÓN DEFINITIVA — Forzar texto blanco en gráficos JavaFX 17
+   ============================================================ */
+
+/* ---------- TITULOS DE LOS CHARTS ---------- */
+.chart-title {
+    -fx-fill: white;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- LABELS DEL EJE X Y Y ---------- */
+.chart-axis .tick-label {
+    -fx-fill: white;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+
+.axis-label {
+    -fx-text-fill: white;
+    -fx-fill: white;
+    -fx-font-size: 14px;
+}
+
+/* ---------- GRIDLINES ---------- */
+.chart-horizontal-grid-lines {
+    -fx-stroke: rgba(255,255,255,0.2);
+}
+.chart-vertical-grid-lines {
+    -fx-stroke: rgba(255,255,255,0.2);
+}
+
+/* ---------- PIE CHART LABELS ---------- */
+.chart-pie-label {
+    -fx-fill: white;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+}
+
+/* ---------- LEYENDAS DEL CHART ---------- */
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 10;
+}
+
+.chart-legend-item {
+    -fx-text-fill: white;
+    -fx-fill: white;
+}
+
+.chart-legend-item-symbol {
+    -fx-background-radius: 8px;
+}
+
+/* ---------- BARRAS ---------- */
+.chart-bar {
+    -fx-bar-fill: #ff6f00;
+}
+
+/* ---------- LINEA DEL LINE CHART ---------- */
+.chart-series-line {
+    -fx-stroke-width: 3px;
+}
+
+.chart-line-symbol {
+    -fx-background-color: white, #0077ff;
+    -fx-background-radius: 5px;
+}
+/* ============================================================
+   ⭐ SOLUCIÓN FINAL — Todos los textos de Chart en blanco
+   ============================================================ */
+
+/* TÍTULOS DE GRÁFICAS (los de arriba) */
+.chart > Text {
+    -fx-fill: white !important;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* TITULOS INTERNOS (como "Vehículos por día", "Ingresos por día") */
+.chart-title {
+    -fx-fill: white !important;
+    -fx-text-fill: white !important;
+}
+
+/* LABELS DE EJE X Y Y (cantidades, fechas, categorías) */
+.chart-axis .axis-label {
+    -fx-text-fill: white !important;
+    -fx-fill: white !important;
+}
+.chart-axis .tick-label {
+    -fx-text-fill: white !important;
+    -fx-fill: white !important;
+}
+
+/* PIE CHART LABELS */
+.chart-pie-label {
+    -fx-fill: white !important;
+    -fx-text-fill: white !important;
+}
+
+/* LEYENDA (colores y nombres abajo/derecha) */
+.chart-legend {
+    -fx-text-fill: white !important;
+}
+.chart-legend-item {
+    -fx-text-fill: white !important;
+}
