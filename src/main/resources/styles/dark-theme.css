@@ -247,15 +247,20 @@
 
 .metrics-container {
     -fx-alignment: center;
-    -fx-padding: 2 0 4 0;
+    -fx-padding: 6 0 8 0;
+    -fx-spacing: 22;
 }
 
 .futuristic-card.metric-card {
     -fx-min-width: 200;
     -fx-pref-width: 200;
     -fx-max-width: 200;
+    -fx-min-height: 126;
+    -fx-pref-height: 126;
     -fx-background-radius: 20;
     -fx-border-radius: 20;
+    -fx-border-width: 1.4;
+    -fx-padding: 12 16 12 16;
 }
 
 .futuristic-card.metric-card:hover {
@@ -266,6 +271,70 @@
 .metric-card-highlight {
     -fx-border-color: rgba(56, 189, 248, 0.5);
     -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.35), 26, 0.42, 0, 2);
+}
+
+/* Dashboard KPIs: colores representativos + borde neón */
+#cardTotales {
+    -fx-background-color: linear-gradient(to bottom, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.84));
+    -fx-border-color: rgba(148, 163, 184, 0.5);
+    -fx-effect: dropshadow(gaussian, rgba(148, 163, 184, 0.18), 14, 0.34, 0, 1);
+}
+
+#cardTotales .card-title {
+    -fx-text-fill: #cbd5e1;
+}
+
+#cardTotales .card-number {
+    -fx-text-fill: #e2e8f0;
+}
+
+#cardOcupados {
+    -fx-background-color: linear-gradient(to bottom, rgba(127, 29, 29, 0.6), rgba(69, 10, 10, 0.7));
+    -fx-border-color: rgba(251, 113, 133, 0.62);
+    -fx-effect: dropshadow(gaussian, rgba(251, 113, 133, 0.28), 16, 0.38, 0, 2);
+}
+
+#cardOcupados .card-title {
+    -fx-text-fill: #fecdd3;
+}
+
+#cardOcupados .card-number {
+    -fx-text-fill: #fda4af;
+}
+
+#cardDisponibles {
+    -fx-background-color: linear-gradient(to bottom, rgba(15, 23, 42, 0.82), rgba(30, 58, 138, 0.55));
+    -fx-border-color: rgba(34, 211, 238, 0.72);
+    -fx-effect: dropshadow(gaussian, rgba(34, 211, 238, 0.38), 22, 0.44, 0, 2);
+}
+
+#cardDisponibles .card-title {
+    -fx-text-fill: #a5f3fc;
+}
+
+#cardDisponibles .card-number {
+    -fx-text-fill: #67e8f9;
+}
+
+#cardPromedio {
+    -fx-background-color: linear-gradient(to bottom, rgba(30, 58, 138, 0.48), rgba(15, 23, 42, 0.82));
+    -fx-border-color: rgba(96, 165, 250, 0.62);
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.3), 16, 0.38, 0, 1);
+}
+
+#cardPromedio .card-title {
+    -fx-text-fill: #bfdbfe;
+}
+
+#cardPromedio .card-number {
+    -fx-text-fill: #7dd3fc;
+}
+
+#cardPromedio .combo-box {
+    -fx-background-color: rgba(15, 23, 42, 0.92);
+    -fx-border-color: rgba(125, 211, 252, 0.45);
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
 }
 
 .actions-container {
@@ -389,23 +458,74 @@
     -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.22), 10, 0.4, 0, 0);
 }
 
-/* ——— Botones compactos ——— */
+/* ========= Sistema unificado de botones (consistente entre temas) ========= */
+.button,
+.action-button,
 .primary-button,
-.btnPrimary {
-    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
-    -fx-text-fill: #ffffff;
+.btnPrimary,
+.secondary-button,
+.btnBack,
+.btnPrimaryBack,
+.danger-button,
+.btnExit,
+.success-button,
+.btnGreen,
+.menu-button {
     -fx-font-weight: 700;
     -fx-font-size: 13px;
     -fx-padding: 9 18;
     -fx-background-radius: 12;
     -fx-border-radius: 12;
+    -fx-border-width: 1;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.45), 14, 0.4, 0, 3);
+}
+
+.button:focused,
+.action-button:focused,
+.primary-button:focused,
+.btnPrimary:focused,
+.secondary-button:focused,
+.btnBack:focused,
+.btnPrimaryBack:focused,
+.danger-button:focused,
+.btnExit:focused,
+.success-button:focused,
+.btnGreen:focused,
+.menu-button:focused {
+    -fx-border-color: rgba(34, 211, 238, 0.75);
+    -fx-border-width: 1.2;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.3), 12, 0.45, 0, 0);
+}
+
+.button:pressed,
+.action-button:pressed,
+.primary-button:pressed,
+.btnPrimary:pressed,
+.secondary-button:pressed,
+.btnBack:pressed,
+.btnPrimaryBack:pressed,
+.danger-button:pressed,
+.btnExit:pressed,
+.success-button:pressed,
+.btnGreen:pressed,
+.menu-button:pressed {
+    -fx-scale-x: 0.985;
+    -fx-scale-y: 0.985;
+}
+
+/* ——— Botones compactos ——— */
+.primary-button,
+.btnPrimary {
+    -fx-background-color: linear-gradient(to bottom, #60a5fa, #1d4ed8);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: rgba(125, 211, 252, 0.85);
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.5), 14, 0.42, 0, 3);
 }
 
 .primary-button:hover,
 .btnPrimary:hover {
-    -fx-background-color: linear-gradient(to bottom, #60a5fa, #3b82f6);
+    -fx-background-color: linear-gradient(to bottom, #93c5fd, #2563eb);
+    -fx-border-color: rgba(103, 232, 249, 0.95);
     -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.5), 20, 0.45, 0, 4);
     -fx-scale-x: 1.05;
     -fx-scale-y: 1.05;
@@ -421,62 +541,53 @@
 .secondary-button,
 .btnBack,
 .btnPrimaryBack {
-    -fx-background-color: rgba(30, 41, 59, 0.9);
-    -fx-text-fill: #7dd3fc;
-    -fx-font-weight: 700;
-    -fx-font-size: 13px;
-    -fx-padding: 9 18;
-    -fx-background-radius: 12;
-    -fx-border-color: rgba(56, 189, 248, 0.35);
-    -fx-border-radius: 12;
+    -fx-background-color: rgba(30, 41, 59, 0.96);
+    -fx-text-fill: #bae6fd;
+    -fx-border-color: rgba(103, 232, 249, 0.55);
     -fx-border-width: 1;
-    -fx-cursor: hand;
 }
 
 .secondary-button:hover,
 .btnBack:hover,
 .btnPrimaryBack:hover {
-    -fx-background-color: rgba(51, 65, 85, 0.95);
+    -fx-background-color: rgba(51, 65, 85, 0.98);
+    -fx-text-fill: #e0f2fe;
     -fx-border-color: #22d3ee;
-    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.2), 12, 0.4, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(34, 211, 238, 0.26), 12, 0.42, 0, 2);
     -fx-scale-x: 1.03;
     -fx-scale-y: 1.03;
 }
 
 .danger-button,
 .btnExit {
-    -fx-background-color: linear-gradient(to bottom, #f87171, #ef4444);
+    -fx-background-color: linear-gradient(to bottom, #fb7185, #dc2626);
     -fx-text-fill: #ffffff;
-    -fx-font-weight: 700;
-    -fx-font-size: 13px;
-    -fx-padding: 9 18;
-    -fx-background-radius: 12;
-    -fx-cursor: hand;
+    -fx-border-color: rgba(254, 202, 202, 0.72);
     -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.4), 12, 0.4, 0, 3);
 }
 
 .danger-button:hover,
 .btnExit:hover {
-    -fx-effect: dropshadow(gaussian, rgba(248, 113, 113, 0.5), 18, 0.45, 0, 4);
+    -fx-background-color: linear-gradient(to bottom, #fda4af, #ef4444);
+    -fx-border-color: rgba(254, 202, 202, 0.95);
+    -fx-effect: dropshadow(gaussian, rgba(248, 113, 113, 0.56), 18, 0.46, 0, 4);
     -fx-scale-x: 1.03;
     -fx-scale-y: 1.03;
 }
 
 .success-button,
 .btnGreen {
-    -fx-background-color: linear-gradient(to bottom, #22c55e, #16a34a);
+    -fx-background-color: linear-gradient(to bottom, #34d399, #15803d);
     -fx-text-fill: #ffffff;
-    -fx-font-weight: 700;
-    -fx-font-size: 13px;
-    -fx-padding: 9 18;
-    -fx-background-radius: 12;
-    -fx-cursor: hand;
+    -fx-border-color: rgba(187, 247, 208, 0.75);
     -fx-effect: dropshadow(gaussian, rgba(34, 197, 94, 0.35), 12, 0.35, 0, 2);
 }
 
 .success-button:hover,
 .btnGreen:hover {
-    -fx-background-color: linear-gradient(to bottom, #4ade80, #22c55e);
+    -fx-background-color: linear-gradient(to bottom, #6ee7b7, #16a34a);
+    -fx-border-color: rgba(220, 252, 231, 0.9);
+    -fx-effect: dropshadow(gaussian, rgba(74, 222, 128, 0.42), 16, 0.4, 0, 3);
     -fx-scale-x: 1.03;
     -fx-scale-y: 1.03;
 }
@@ -693,18 +804,15 @@
 }
 
 .menu-button {
-    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+    -fx-background-color: linear-gradient(to bottom, #60a5fa, #1d4ed8);
     -fx-text-fill: #ffffff;
-    -fx-font-weight: 700;
-    -fx-font-size: 13px;
-    -fx-padding: 9 18;
-    -fx-background-radius: 12;
-    -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.4), 12, 0.4, 0, 2);
+    -fx-border-color: rgba(125, 211, 252, 0.85);
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.45), 12, 0.42, 0, 2);
 }
 
 .menu-button:hover {
-    -fx-background-color: linear-gradient(to bottom, #60a5fa, #3b82f6);
+    -fx-background-color: linear-gradient(to bottom, #93c5fd, #2563eb);
+    -fx-border-color: rgba(103, 232, 249, 0.95);
 }
 
 .context-menu {
