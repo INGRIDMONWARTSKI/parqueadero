@@ -1,6 +1,7 @@
 package com.example.demoparck;
 
 import com.example.demoparck.models.Usuario;
+import com.example.demoparck.theme.AppTheme;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -37,6 +38,7 @@ public class App extends Application {
         Parent root = loader.load();
 
         scene = new Scene(root);
+        AppTheme.applyTo(scene);
         stage.setScene(scene);
         stage.show();
     }
@@ -67,13 +69,7 @@ public class App extends Application {
             Parent root = loader.load();
 
             Scene newScene = new Scene(root);
-
-            // Aplicar CSS si existe
-            if (cssPath != null) {
-                newScene.getStylesheets().add(
-                        App.class.getResource(cssPath).toExternalForm()
-                );
-            }
+            AppTheme.applyTo(newScene);
 
             mainStage.setScene(newScene);
             mainStage.show();

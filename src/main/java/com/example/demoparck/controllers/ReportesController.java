@@ -1,6 +1,8 @@
 package com.example.demoparck.controllers;
 
 import com.example.demoparck.database.DatabaseConnection;
+import com.example.demoparck.security.RBAC;
+import com.example.demoparck.theme.AppTheme;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -15,6 +17,7 @@ import javafx.scene.chart.*;
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import org.controlsfx.control.ToggleSwitch;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.poi.ss.usermodel.Row;
@@ -37,6 +40,7 @@ public class ReportesController {
     // ============================================================
     @FXML private DatePicker fechaInicio;
     @FXML private DatePicker fechaFin;
+    @FXML private ToggleSwitch toggleTema;
 
     // ============================================================
     // 🔹 FXML – TABLA DE REPORTE
@@ -101,6 +105,21 @@ public class ReportesController {
         lblTipoFrecuente.setText("--");
         lblPromedioTiempo.setText("0 min");
         lblPlacaFrecuente.setText("--");
+
+        if (!RBAC.puedeVerReportes()) {
+            // Bloqueo por lógica: aunque el botón no se muestre desde Dashboard,
+            // también protegemos el acceso directo a esta vista.
+            if (fechaInicio != null) fechaInicio.setDisable(true);
+            if (fechaFin != null) fechaFin.setDisable(true);
+            if (tablaReportes != null) tablaReportes.setDisable(true);
+            if (barChart != null) barChart.setDisable(true);
+            if (lineChart != null) lineChart.setDisable(true);
+            if (graficoGanancias != null) graficoGanancias.setDisable(true);
+            if (pieVehiculos != null) pieVehiculos.setDisable(true);
+            mostrarAlerta("No tienes permisos para ver reportes.");
+        }
+
+        AppTheme.bindToggleSwitch(toggleTema);
     }
 
     // ============================================================
@@ -108,6 +127,11 @@ public class ReportesController {
     // ============================================================
     @FXML
     private void buscarReportes() {
+
+        if (!RBAC.puedeVerReportes()) {
+            mostrarAlerta("No tienes permisos para ver reportes.");
+            return;
+        }
 
         listaReportes.clear();
 
@@ -453,6 +477,11 @@ public class ReportesController {
     @FXML
     public void exportarExcel() {
 
+        if (!RBAC.puedeVerReportes()) {
+            mostrarAlerta("No tienes permisos para exportar reportes.");
+            return;
+        }
+
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Guardar Excel");
         chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Excel", "*.xlsx"));
@@ -516,9 +545,7 @@ public class ReportesController {
             Parent root = loader.load();
 
             Scene scene = new Scene(root);
-            scene.getStylesheets().add(
-                    getClass().getResource("/styles/dashboard.css").toExternalForm()
-            );
+            com.example.demoparck.theme.AppTheme.applyTo(scene);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);

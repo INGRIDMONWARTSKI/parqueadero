@@ -1,0 +1,863 @@
+/*
+ * NeoPark — Smart Dashboard (Dark · primario)
+ * Futurista: vidrio, neón suave cyan/azul, profundidad por capas
+ * Alias: .panel≈tarjetas, .slot* = cupos mapa
+ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    -fx-background-color: #020617;
+}
+
+.page-root {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #010409, #0f172a 42%, #020617 88%, #010409);
+}
+
+.content-container,
+.dashboard-body {
+    -fx-background-color: transparent;
+}
+
+/* ——— Barra superior (vidrio) ——— */
+.topbar,
+.header-bar {
+    -fx-background-color: rgba(15, 23, 42, 0.82);
+    -fx-background-radius: 0 0 18 18;
+    -fx-padding: 10 20;
+    -fx-border-color: rgba(56, 189, 248, 0.28);
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 24, 0.2, 0, 8);
+}
+
+.topbar-action-button {
+    -fx-font-size: 12px;
+    -fx-padding: 6 14;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.login-topbar {
+    -fx-background-color: transparent;
+    -fx-padding: 8 16 0 16;
+}
+
+.topbar-title,
+.header-title,
+.page-title,
+.title {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+}
+
+.section-title,
+.subtitle {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+}
+
+.muted-text {
+    -fx-text-fill: #94a3b8;
+}
+
+/* ——— Tarjetas métricas (glass) ——— */
+.card,
+.card3D,
+.form-card,
+.panel {
+    -fx-background-color: rgba(30, 41, 59, 0.55);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(59, 130, 246, 0.25);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-padding: 16 18;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 20, 0.18, 0, 6);
+}
+
+.card:hover,
+.card3D:hover,
+.panel:hover {
+    -fx-border-color: rgba(6, 182, 212, 0.35);
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.15), 28, 0.22, 0, 8);
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+}
+
+.mapa-card {
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: rgba(6, 182, 212, 0.28);
+    -fx-background-color: rgba(15, 23, 42, 0.65);
+}
+
+/* Contenedor énfasis mapas */
+.mapa-zone {
+    -fx-padding: 0;
+}
+
+/* Panel grande para que el mapa sea el foco visual principal */
+.map-container {
+    -fx-background-color: rgba(30, 41, 59, 0.35);
+    -fx-background-radius: 22;
+    -fx-border-color: rgba(6, 182, 212, 0.22);
+    -fx-border-width: 1;
+    -fx-padding: 14 16 16 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 26, 0.22, 0, 10);
+}
+
+.card-title,
+.cardTitle {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-letter-spacing: 0.5px;
+}
+
+.card-number,
+.cardValue {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 32px;
+    -fx-font-weight: 700;
+}
+
+#cardPromedio .card-number {
+    -fx-text-fill: #38bdf8;
+}
+
+/* Disponibles: resaltado base; semáforo vía clases (DashboardController) */
+#cardDisponibles {
+    -fx-border-color: rgba(6, 182, 212, 0.55);
+    -fx-background-color: rgba(30, 58, 138, 0.35);
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.25), 22, 0.35, 0, 0);
+}
+
+#cardDisponibles.card-disponibles-state-ok {
+    -fx-border-color: rgba(6, 182, 212, 0.55);
+    -fx-background-color: rgba(30, 58, 138, 0.35);
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.25), 22, 0.35, 0, 0);
+}
+
+#cardDisponibles.card-disponibles-state-critical {
+    -fx-border-color: rgba(239, 68, 68, 0.7);
+    -fx-background-color: rgba(127, 29, 29, 0.55);
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.4), 22, 0.45, 0, 2);
+}
+
+#cardDisponibles.card-disponibles-state-warning {
+    -fx-border-color: rgba(251, 191, 36, 0.65);
+    -fx-background-color: rgba(113, 63, 18, 0.5);
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.3), 20, 0.4, 0, 0);
+}
+
+.button-bar {
+    -fx-padding: 8 0 12 0;
+}
+
+/* =========
+   Acciones (botones con icono)
+   ========= */
+.action-button {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
+.action-button .action-icon {
+    -fx-font-size: 14px;
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 0 8 0 0;
+}
+
+.action-button .label {
+    -fx-underline: false;
+}
+
+/* =========
+   Mapa Dashboard (match con screenshot)
+   ========= */
+.map-dashboard {
+    -fx-padding: 16 18 16 18;
+}
+
+.map-header {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.map-title {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.35), 12, 0.4, 0, 0);
+}
+
+.map-chips {
+    -fx-padding: 2 2 2 2;
+}
+
+.map-chip {
+    -fx-background-color: rgba(30, 41, 59, 0.55);
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(59, 130, 246, 0.22);
+    -fx-border-width: 1;
+    -fx-padding: 8 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #e2e8f0;
+}
+
+.map-chip-cars {
+    -fx-border-color: rgba(34, 211, 238, 0.35);
+}
+
+.map-chip-motos {
+    -fx-border-color: rgba(59, 130, 246, 0.35);
+}
+
+.map-legend {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.map-grids {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.map-grid-area {
+    -fx-padding: 4 6 4 6;
+}
+
+.map-grid-area-motos {
+    -fx-padding: 4 0 4 0;
+}
+
+.map-actualizado {
+    -fx-alignment: CENTER;
+    -fx-padding: 8 0 0 0;
+}
+
+.update-label {
+    -fx-text-fill: #67e8f9;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+/* ========= Dashboard futurista (métricas · acciones · mapa) ========= */
+.main-dashboard {
+    -fx-max-width: 1200;
+}
+
+.metrics-container {
+    -fx-alignment: center;
+    -fx-padding: 2 0 4 0;
+}
+
+.futuristic-card.metric-card {
+    -fx-min-width: 200;
+    -fx-pref-width: 200;
+    -fx-max-width: 200;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+}
+
+.futuristic-card.metric-card:hover {
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.metric-card-highlight {
+    -fx-border-color: rgba(56, 189, 248, 0.5);
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.35), 26, 0.42, 0, 2);
+}
+
+.actions-container {
+    -fx-alignment: center;
+    -fx-padding: 2 0 8 0;
+}
+
+.futuristic-button {
+    -fx-font-size: 11.5px;
+    -fx-padding: 5 12;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-min-height: 30;
+    -fx-max-height: 34;
+}
+
+.futuristic-button:hover {
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.map-panel.futuristic-panel {
+    -fx-background-color: rgba(15, 23, 42, 0.72);
+    -fx-background-radius: 24;
+    -fx-border-color: rgba(56, 189, 248, 0.38);
+    -fx-border-radius: 24;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.22), 36, 0.3, 0, 4);
+}
+
+.map-tabs-row {
+    -fx-alignment: center-left;
+}
+
+.map-tab-group {
+    -fx-padding: 0;
+}
+
+.tab-button {
+    -fx-background-color: rgba(30, 41, 59, 0.85);
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-padding: 8 20;
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(71, 85, 105, 0.9);
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.tab-button:selected {
+    -fx-text-fill: #f8fafc;
+    -fx-background-color: rgba(37, 99, 235, 0.45);
+    -fx-border-color: rgba(56, 189, 248, 0.75);
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.5), 16, 0.45, 0, 0);
+}
+
+.tab-button:hover {
+    -fx-border-color: rgba(56, 189, 248, 0.55);
+}
+
+.map-stack-pane {
+    -fx-background-color: rgba(2, 6, 23, 0.55);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(51, 65, 85, 0.75);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-padding: 14 12 18 12;
+}
+
+.map-grid-layer {
+    -fx-alignment: center;
+    -fx-spacing: 0;
+}
+
+.parking-grid {
+    -fx-padding: 6;
+}
+
+/* Cupos: clases slot* + map-slot* (MapaController) */
+.futuristic-slot.map-slot-available {
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.55), 18, 0.5, 0, 2);
+}
+
+.futuristic-slot.map-slot-available:hover {
+    -fx-effect: dropshadow(gaussian, rgba(34, 211, 238, 0.65), 24, 0.55, 0, 0);
+}
+
+.futuristic-slot.map-slot-occupied {
+    -fx-effect: dropshadow(gaussian, rgba(248, 113, 113, 0.45), 14, 0.45, 0, 2);
+}
+
+.form-label,
+.login-label,
+.label {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.text-field,
+.password-field,
+.combo-box,
+.date-picker {
+    -fx-background-color: rgba(15, 23, 42, 0.85);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(71, 85, 105, 0.9);
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-text-fill: #e2e8f0;
+    -fx-prompt-text-fill: #64748b;
+    -fx-padding: 9 14;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: #06b6d4;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.22), 10, 0.4, 0, 0);
+}
+
+/* ——— Botones compactos ——— */
+.primary-button,
+.btnPrimary {
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-padding: 9 18;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.45), 14, 0.4, 0, 3);
+}
+
+.primary-button:hover,
+.btnPrimary:hover {
+    -fx-background-color: linear-gradient(to bottom, #60a5fa, #3b82f6);
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.5), 20, 0.45, 0, 4);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.primary-button:pressed,
+.btnPrimary:pressed {
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.25), 8, 0.35, 0, 1);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.secondary-button,
+.btnBack,
+.btnPrimaryBack {
+    -fx-background-color: rgba(30, 41, 59, 0.9);
+    -fx-text-fill: #7dd3fc;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-padding: 9 18;
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(56, 189, 248, 0.35);
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover,
+.btnBack:hover,
+.btnPrimaryBack:hover {
+    -fx-background-color: rgba(51, 65, 85, 0.95);
+    -fx-border-color: #22d3ee;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.2), 12, 0.4, 0, 2);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.danger-button,
+.btnExit {
+    -fx-background-color: linear-gradient(to bottom, #f87171, #ef4444);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-padding: 9 18;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.4), 12, 0.4, 0, 3);
+}
+
+.danger-button:hover,
+.btnExit:hover {
+    -fx-effect: dropshadow(gaussian, rgba(248, 113, 113, 0.5), 18, 0.45, 0, 4);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.success-button,
+.btnGreen {
+    -fx-background-color: linear-gradient(to bottom, #22c55e, #16a34a);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-padding: 9 18;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(34, 197, 94, 0.35), 12, 0.35, 0, 2);
+}
+
+.success-button:hover,
+.btnGreen:hover {
+    -fx-background-color: linear-gradient(to bottom, #4ade80, #22c55e);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.warning-text {
+    -fx-text-fill: #fbbf24;
+    -fx-font-weight: 600;
+}
+
+.error-text {
+    -fx-text-fill: #fca5a5;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.login-card {
+    -fx-background-color: rgba(15, 23, 42, 0.75);
+    -fx-background-radius: 22;
+    -fx-border-color: rgba(59, 130, 246, 0.3);
+    -fx-border-radius: 22;
+    -fx-padding: 36;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 36, 0.2, 0, 12);
+}
+
+.login-subtitle {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+}
+
+.login-field {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+.scroll-pane,
+.dashboard-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane .viewport,
+.dashboard-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.dashboard-scroll .scroll-bar:vertical {
+    -fx-background-color: rgba(15, 23, 42, 0.8);
+    -fx-pref-width: 10;
+    -fx-background-radius: 6;
+}
+
+.dashboard-scroll .scroll-bar .thumb {
+    -fx-background-color: rgba(56, 189, 248, 0.45);
+    -fx-background-radius: 6;
+}
+
+.dashboard-scroll .scroll-bar .thumb:hover {
+    -fx-background-color: rgba(56, 189, 248, 0.7);
+}
+
+.legend-label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+.legend-libre-square {
+    -fx-min-width: 12;
+    -fx-min-height: 12;
+    -fx-background-color: #3b82f6;
+    -fx-border-color: #22d3ee;
+    -fx-background-radius: 4;
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.5), 8, 0.5, 0, 0);
+}
+
+.legend-ocupado-square {
+    -fx-min-width: 12;
+    -fx-min-height: 12;
+    -fx-background-color: #ef4444;
+    -fx-border-color: #fca5a5;
+    -fx-background-radius: 4;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.45), 8, 0.45, 0, 0);
+}
+
+/* ========= Mapa parqueadero — Tesla / premium (MapaController) ========= */
+.tesla-grid {
+    -fx-padding: 10 6 14 6;
+}
+
+.tesla-slot {
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-width: 1.5;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+}
+
+.tesla-slot-available {
+    -fx-background-color: linear-gradient(to bottom, rgba(15, 23, 42, 0.98), rgba(30, 58, 138, 0.88));
+    -fx-border-color: rgba(34, 211, 238, 0.5);
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.32), 22, 0.42, 0, 2);
+}
+
+.tesla-slot-available:hover {
+    -fx-border-color: rgba(6, 182, 212, 0.85);
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.48), 30, 0.48, 0, 4);
+}
+
+.tesla-slot-occupied {
+    -fx-background-color: linear-gradient(to bottom, rgba(69, 10, 10, 0.96), rgba(127, 29, 29, 0.94));
+    -fx-border-color: rgba(248, 113, 113, 0.45);
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.28), 18, 0.35, 0, 2);
+}
+
+.tesla-slot-occupied:hover {
+    -fx-border-color: rgba(252, 165, 165, 0.5);
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.38), 22, 0.4, 0, 2);
+}
+
+.tesla-slot-label {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-weight: 700;
+    -fx-font-size: 11px;
+    -fx-text-alignment: center;
+    -fx-line-spacing: 1px;
+}
+
+/* ——— Cupos mapa (sensor units) ——— */
+.map-slot {
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-width: 1.5;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.map-slot-available {
+    -fx-background-color: linear-gradient(to bottom, rgba(37, 99, 235, 0.85), rgba(30, 64, 175, 0.9));
+    -fx-border-color: rgba(56, 189, 248, 0.65);
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.35), 14, 0.45, 0, 2);
+}
+
+.map-slot-available:hover {
+    -fx-border-color: #22d3ee;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.55), 22, 0.5, 0, 0);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.map-slot-occupied {
+    -fx-background-color: linear-gradient(to bottom, rgba(185, 28, 28, 0.9), rgba(127, 29, 29, 0.95));
+    -fx-border-color: rgba(252, 165, 165, 0.55);
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.35), 12, 0.4, 0, 2);
+}
+
+.map-slot-label {
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.table-view {
+    -fx-background-color: rgba(15, 23, 42, 0.6);
+    -fx-border-color: rgba(51, 65, 85, 0.9);
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: rgba(30, 41, 59, 0.95);
+}
+
+.table-view .column-header,
+.table-view .column-header .label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: 700;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #f1f5f9;
+}
+
+.chart {
+    -fx-background-color: rgba(15, 23, 42, 0.5);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(59, 130, 246, 0.2);
+    -fx-border-radius: 16;
+    -fx-padding: 8;
+}
+
+.chart-title {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+}
+
+.chart-subtitle {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+.axis-label,
+.chart .axis,
+.chart-axis .tick-label {
+    -fx-text-fill: #94a3b8;
+    -fx-fill: #94a3b8;
+}
+
+.chart-horizontal-grid-lines,
+.chart-vertical-grid-lines {
+    -fx-stroke: rgba(148, 163, 184, 0.12);
+}
+
+.menu-button {
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-padding: 9 18;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.4), 12, 0.4, 0, 2);
+}
+
+.menu-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #60a5fa, #3b82f6);
+}
+
+.context-menu {
+    -fx-background-color: rgba(30, 41, 59, 0.98);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(71, 85, 105, 0.8);
+    -fx-border-radius: 12;
+}
+
+.menu-item .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+.menu-item:focused {
+    -fx-background-color: #2563eb;
+}
+
+.slot-pane {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-pref-width: 75;
+    -fx-pref-height: 50;
+}
+
+.slot,
+.slot-pane {
+    -fx-background-color: rgba(30, 58, 138, 0.6);
+}
+
+.slot-available,
+.slot-libre {
+    -fx-border-color: #22d3ee;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.3), 10, 0.4, 0, 0);
+    -fx-cursor: hand;
+}
+
+.slot-available:hover,
+.slot-libre:hover {
+    -fx-border-color: #06b6d4;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.45), 14, 0.5, 0, 0);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.slot-occupied,
+.slot-ocupado {
+    -fx-background-color: rgba(127, 29, 29, 0.55);
+    -fx-border-color: #f87171;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.25), 10, 0.4, 0, 0);
+}
+
+.status-label {
+    -fx-font-size: 17px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #e2e8f0;
+    -fx-wrap-text: true;
+}
+
+.dialog-pane {
+    -fx-background-color: rgba(15, 23, 42, 0.95);
+    -fx-background-radius: 18;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+.button-bar .button {
+    -fx-background-radius: 10;
+    -fx-padding: 8 14;
+}
+
+.theme-switch-row {
+    -fx-alignment: center;
+}
+
+.theme-switch-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.theme-toggle-switch {
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.35), 10, 0.45, 0, 0);
+}
+
+.theme-toggle-switch:selected {
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.5), 16, 0.5, 0, 0);
+}
+
+.theme-toggle-switch .thumb-area {
+    -fx-background-radius: 12;
+}
+
+.theme-toggle-switch:selected .thumb-area {
+    -fx-background-color: linear-gradient(to bottom, #22d3ee, #3b82f6);
+}
+
+.container {
+    -fx-background-color: transparent;
+}
+
+/* ========= Pantallas: usuarios, reportes, formularios ========= */
+.usuarios-layout {
+    -fx-alignment: TOP_LEFT;
+}
+
+.reportes-page {
+    -fx-max-width: 1180;
+}
+
+.report-kpi-block {
+    -fx-alignment: center;
+}
+
+.chart-section {
+    -fx-spacing: 18;
+}
+
+.chart-row {
+    -fx-alignment: center;
+    -fx-spacing: 20;
+}
+
+.chart-side-card {
+    -fx-background-color: rgba(30, 41, 59, 0.45);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(59, 130, 246, 0.22);
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+}
+
+.report-table-wrap {
+    -fx-max-width: 1140;
+}
+
+.table-card {
+    -fx-background-color: rgba(30, 41, 59, 0.35);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(59, 130, 246, 0.18);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+}
+
+.counter-card {
+    -fx-background-color: rgba(15, 23, 42, 0.55);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(56, 189, 248, 0.22);
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+}
+
+.welcome-actions .action-button {
+    -fx-min-width: 160;
+}

@@ -2,6 +2,8 @@ package com.example.demoparck.controllers;
 
 import com.example.demoparck.App;
 import com.example.demoparck.database.DatabaseConnection;
+import com.example.demoparck.theme.AppTheme;
+import com.example.demoparck.security.RBAC;
 import com.example.demoparck.models.Usuario;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -12,6 +14,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import org.controlsfx.control.ToggleSwitch;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -29,6 +32,7 @@ public class UsuariosController {
     @FXML private TableView<Usuario> tablaUsuarios;
     @FXML private TableColumn<Usuario, String> colUsuario;
     @FXML private TableColumn<Usuario, String> colRol;
+    @FXML private ToggleSwitch toggleTema;
 
     private final ObservableList<Usuario> listaUsuarios = FXCollections.observableArrayList();
 
@@ -52,6 +56,8 @@ public class UsuariosController {
 
         // Al hacer clic → cargar datos en el formulario
         tablaUsuarios.setOnMouseClicked(e -> cargarDatosSeleccion());
+
+        AppTheme.bindToggleSwitch(toggleTema);
     }
 
 
@@ -69,20 +75,19 @@ public class UsuariosController {
 
         String rolActual = App.usuarioActual.getRol().toUpperCase();
 
+        if ("OPERADOR".equals(rolActual)) {
+            deshabilitarFormulario("Los OPERADOR no pueden administrar usuarios.");
+            return;
+        }
+
+        if (!RBAC.puedeGestionarUsuarios()) {
+            deshabilitarFormulario("Rol no reconocido.");
+            return;
+        }
+
         switch (rolActual) {
-
-            case "SUPER_ADMIN" -> {
-                cmbRol.getItems().addAll("ADMIN", "OPERADOR");
-            }
-
-            case "ADMIN" -> {
-                cmbRol.getItems().add("OPERADOR");
-            }
-
-            case "OPERADOR" -> {
-                deshabilitarFormulario("Los OPERADOR no pueden administrar usuarios.");
-            }
-
+            case "SUPER_ADMIN" -> cmbRol.getItems().addAll("ADMIN", "OPERADOR");
+            case "ADMIN" -> cmbRol.getItems().add("OPERADOR");
             default -> deshabilitarFormulario("Rol no reconocido.");
         }
     }
@@ -146,7 +151,7 @@ public class UsuariosController {
     @FXML
     private void guardarUsuario() {
 
-        if (txtUsuario.isDisabled()) {
+        if (!RBAC.puedeGestionarUsuarios()) {
             mostrar("No tienes permisos para gestionar usuarios.");
             return;
         }
@@ -205,7 +210,7 @@ public class UsuariosController {
     @FXML
     private void eliminarUsuario() {
 
-        if (tablaUsuarios.isDisabled()) {
+        if (!RBAC.puedeGestionarUsuarios()) {
             mostrar("No tienes permisos para eliminar usuarios.");
             return;
         }
@@ -256,10 +261,7 @@ public class UsuariosController {
 
             Parent root = loader.load();
             Scene scene = new Scene(root);
-
-            scene.getStylesheets().add(
-                    App.class.getResource("/styles/dashboard.css").toExternalForm()
-            );
+            com.example.demoparck.theme.AppTheme.applyTo(scene);
 
             Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
             stage.setScene(scene);

@@ -2,11 +2,13 @@ package com.example.demoparck.controllers;
 
 import com.example.demoparck.App;
 import com.example.demoparck.database.DatabaseConnection;
+import com.example.demoparck.theme.AppTheme;
 import com.example.demoparck.models.Usuario;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import org.controlsfx.control.ToggleSwitch;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,6 +21,7 @@ public class LoginController {
     // ============================================================
     @FXML private TextField txtUsuario;
     @FXML private PasswordField txtClave;
+    @FXML private ToggleSwitch toggleTema;
 
     // ============================================================
     // 🔹 BOTÓN LOGIN
@@ -47,7 +50,12 @@ public class LoginController {
         System.out.println("✔ Login correcto como: " + usuarioEncontrado.getRol());
 
         // Cambiar a Dashboard
-        App.setRoot("dashboard-view.fxml", "/styles/dashboard.css");
+        App.setRoot("dashboard-view.fxml", null);
+    }
+
+    @FXML
+    void initialize() {
+        AppTheme.bindToggleSwitch(toggleTema);
     }
 
     // ============================================================

@@ -8,7 +8,7 @@ public class HelloController {
     @FXML
     public void goLogin() {
         try {
-            App.setRoot("login-view");
+            App.setRoot("login-view.fxml");
         } catch (Exception e) {
             e.printStackTrace();
         }

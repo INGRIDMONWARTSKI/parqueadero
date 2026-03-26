@@ -3,64 +3,88 @@
 <?import java.lang.String?>
 <?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.controlsfx.control.ToggleSwitch?>
 
-<BorderPane prefHeight="720" prefWidth="1280"
-            xmlns="http://javafx.com/javafx/25"
+<BorderPane xmlns="http://javafx.com/javafx/17.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.demoparck.controllers.EntradaController"
-            style="-fx-background-color: black;">
+            prefHeight="720"
+            prefWidth="1280"
+            styleClass="page-root root">
 
-    <!-- 🔵 TOP BAR -->
+    <!-- TOPBAR -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="20"
-              style="-fx-background-color: #000066; -fx-padding: 22 30;">
-            <ImageView fitHeight="70" fitWidth="75" preserveRatio="true">
-                <image><Image url="@img/neo%20park.png"/></image>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="topbar">
+            <padding>
+                <Insets bottom="10" left="20" right="20" top="10"/>
+            </padding>
+
+            <ImageView fitHeight="48" fitWidth="44" preserveRatio="true">
+                <image>
+                    <Image url="@img/neo park.png"/>
+                </image>
             </ImageView>
 
-            <Label text="NeoPark – Registrar Entrada"
-                   style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Label styleClass="topbar-title" text="Registrar entrada"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER" spacing="10" styleClass="theme-switch-row">
+                <Label styleClass="theme-switch-label" text=""/>
+                <ToggleSwitch fx:id="toggleTema" styleClass="theme-toggle-switch"/>
+            </HBox>
         </HBox>
     </top>
 
-    <!-- ⭐ CENTRO -->
+    <!-- MAIN CONTENT -->
     <center>
-        <StackPane alignment="TOP_CENTER" style="-fx-background-color: black;">
-            <VBox alignment="TOP_CENTER" spacing="35">
-                <padding><Insets top="40" bottom="40"/></padding>
+        <StackPane alignment="TOP_CENTER" styleClass="content-container">
+            <VBox alignment="TOP_CENTER" spacing="24">
+                <padding>
+                    <Insets bottom="36" left="40" right="40" top="28"/>
+                </padding>
 
-                <Label text="Registrar Entrada"
-                       style="-fx-font-size: 36; -fx-font-weight: bold; -fx-text-fill:#0d47a1;"/>
+                <Label styleClass="page-title" text="Registrar entrada"/>
 
-                <!-- ⭐ CONTENEDOR ANGOSTO (AQUÍ VA LA CLASE) -->
+                <!-- FORM CARD -->
                 <VBox alignment="TOP_CENTER"
-                      spacing="25"
-                      prefWidth="550"
-                      maxWidth="550"
-                      styleClass="card3D">
+                      maxWidth="560"
+                      prefWidth="560"
+                      spacing="22"
+                      styleClass="card3D form-card">
 
-                    <!-- 🔷 CARD DEL CONTADOR -->
-                    <VBox spacing="10" styleClass="card3D">
-                        <Label text="Tiempo transcurrido"
-                               style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill:#4da3ff;"/>
-                        <Label fx:id="lblContador"
-                               style="-fx-font-size:28; -fx-font-weight: bold; -fx-text-fill:#0d47a1;"
-                               text="0 min - $0"/>
+                    <padding>
+                        <Insets bottom="26" left="26" right="26" top="26"/>
+                    </padding>
+
+                    <!-- COUNTER / TIMER -->
+                    <VBox alignment="CENTER" spacing="8" styleClass="card counter-card">
+                        <padding>
+                            <Insets bottom="18" left="18" right="18" top="18"/>
+                        </padding>
+                        <Label styleClass="section-title" text="Tiempo transcurrido"/>
+                        <Label fx:id="lblContador" styleClass="card-number" text="0 min"/>
                     </VBox>
 
-                    <!-- 🔷 FORMULARIO -->
-                    <VBox spacing="18">
-                        <Label text="Placa:"
-                               style="-fx-font-size:16; -fx-font-weight: bold; -fx-text-fill:#0067ff;"/>
-                        <TextField fx:id="txtPlaca" styleClass="text-field" promptText="Ingrese placa"/>
+                    <!-- FORM -->
+                    <VBox alignment="TOP_LEFT" spacing="14" styleClass="form-section">
+                        <Label styleClass="form-label" text="Placa"/>
+                        <TextField fx:id="txtPlaca"
+                                   promptText="Placa del vehículo"
+                                   styleClass="text-field"/>
 
-                        <Label text="Tipo de Vehículo:"
-                               style="-fx-font-size:16; -fx-font-weight: bold; -fx-text-fill:#0067ff;"/>
+                        <Label styleClass="form-label" text="Tipo de vehículo"/>
                         <ComboBox fx:id="cmbTipoVehiculo" styleClass="combo-box">
                             <items>
                                 <FXCollections fx:factory="observableArrayList">
@@ -70,23 +94,23 @@
                             </items>
                         </ComboBox>
 
-                        <Label text="Fecha y Hora:"
-                               style="-fx-font-size:16; -fx-font-weight: bold; -fx-text-fill:#0067ff;"/>
-                        <TextField fx:id="txtFechaHora" editable="false" styleClass="text-field"/>
+                        <Label styleClass="form-label" text="Fecha y hora"/>
+                        <TextField fx:id="txtFechaHora"
+                                   editable="false"
+                                   styleClass="text-field"/>
                     </VBox>
 
-                    <!-- BOTÓN REGISTRAR -->
-                    <Button text="Registrar Entrada"
-                            prefWidth="300"
-                            styleClass="btnPrimary"
-                            onAction="#registrarEntrada"/>
-
-                    <!-- BOTÓN ATRÁS -->
-                    <Button text="⟵  Atrás"
-                            prefWidth="200"
-                            styleClass="btnBack"
-                            onAction="#volverAlDashboard"/>
-
+                    <!-- ACTIONS -->
+                    <VBox alignment="CENTER" spacing="10" styleClass="action-section">
+                        <Button onAction="#registrarEntrada"
+                                prefWidth="280"
+                                styleClass="btnPrimary action-button"
+                                text="Registrar entrada"/>
+                        <Button onAction="#volverAlDashboard"
+                                prefWidth="200"
+                                styleClass="secondary-button action-button"
+                                text="Volver"/>
+                    </VBox>
                 </VBox>
             </VBox>
         </StackPane>

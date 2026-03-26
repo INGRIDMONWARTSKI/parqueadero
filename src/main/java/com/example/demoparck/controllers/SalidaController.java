@@ -2,6 +2,7 @@ package com.example.demoparck.controllers;
 
 import com.example.demoparck.AppControllerRegistry;
 import com.example.demoparck.database.DatabaseConnection;
+import com.example.demoparck.theme.AppTheme;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,7 +13,19 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import org.controlsfx.control.ToggleSwitch;
 
+import javax.print.PrintService;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.print.PageFormat;
+import java.awt.print.Paper;
+import java.awt.print.Printable;
+import java.awt.print.PrinterJob;
+import java.awt.image.BufferedImage;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -22,6 +35,14 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class SalidaController {
+    // ============================================================
+    // 🖨 CONSTANTES DE IMPRESIÓN DE TICKET
+    // ============================================================
+    private static final double POS80_WIDTH_MM_POINTS = 226.77;
+    private static final double POS80_PAGE_HEIGHT_POINTS = 700;
+    private static final int TICKET_MARGIN_X = 10;
+    private static final int TICKET_INITIAL_Y = 25;
+    private static final int TICKET_LINE_HEIGHT = 18;
 
     // ============================================================
     // 🔹 CAMPOS FXML
@@ -31,6 +52,7 @@ public class SalidaController {
     @FXML private TextField txtHoraSalida;
     @FXML private TextField txtMinutos;
     @FXML private TextField txtTotal;
+    @FXML private ToggleSwitch toggleTema;
 
     // Card 3D de resumen
     @FXML private Label lblResumen;   // ← nuevo label en la vista
@@ -69,6 +91,8 @@ public class SalidaController {
         if (lblResumen != null) {
             lblResumen.setText("Esperando búsqueda...");
         }
+
+        AppTheme.bindToggleSwitch(toggleTema);
     }
 
     // ============================================================
@@ -196,6 +220,17 @@ public class SalidaController {
 
             stmt.executeUpdate();
 
+            // Imprimir ticket de salida (sin bloquear el flujo de guardado)
+            imprimirTicketSalida(
+                    placa,
+                    tipoVehiculo,
+                    horaEntradaActual.format(FORMATTER),
+                    horaSalidaActual.format(FORMATTER),
+                    minutos,
+                    horasCobradas,
+                    total
+            );
+
             // Detener contador de EntradaController
             detenerContadorEnEntrada();
 
@@ -261,6 +296,206 @@ public class SalidaController {
     }
 
     // ============================================================
+    // 🎟 IMPRESIÓN TICKET DE SALIDA
+    // ============================================================
+    private void imprimirTicketSalida(
+            String placa,
+            String tipoVehiculo,
+            String horaEntrada,
+            String horaSalida,
+            long minutos,
+            long horasCobradas,
+            long total
+    ) {
+        try {
+            PrinterJob job = PrinterJob.getPrinterJob();
+            PrintService impresoraPos80 = buscarImpresoraPos80();
+
+            if (impresoraPos80 == null) {
+                System.out.println("❌ No se encontró la impresora POS-80 para ticket de salida.");
+                return;
+            }
+            job.setPrintService(impresoraPos80);
+
+            PageFormat pf = crearFormatoPaginaPos80(job);
+
+            job.setPrintable((graphics, pageFormat, pageIndex) -> {
+                if (pageIndex > 0) return Printable.NO_SUCH_PAGE;
+
+                Graphics2D g2d = (Graphics2D) graphics;
+                int ticketWidth = (int) POS80_WIDTH_MM_POINTS - 20;
+                int y = TICKET_INITIAL_Y;
+
+                y = imprimirLogoTicket(g2d, y, ticketWidth);
+                y = imprimirEncabezadoSalida(g2d, y);
+                y = imprimirDatosSalida(g2d, placa, tipoVehiculo, horaEntrada, horaSalida, minutos, horasCobradas, total, y);
+                imprimirPieSalida(g2d, y);
+
+                return Printable.PAGE_EXISTS;
+            }, pf);
+
+            job.print();
+            System.out.println("✔ Ticket de salida enviado a impresora");
+
+        } catch (Exception e) {
+            System.out.println("❌ Error al imprimir ticket de salida");
+            e.printStackTrace();
+        }
+    }
+
+    private PrintService buscarImpresoraPos80() {
+        for (PrintService ps : PrinterJob.lookupPrintServices()) {
+            String nombre = ps.getName();
+            if (nombre.equalsIgnoreCase("POS-80")
+                    || nombre.toLowerCase().contains("pos-80")) {
+                return ps;
+            }
+        }
+        return null;
+    }
+
+    private PageFormat crearFormatoPaginaPos80(PrinterJob job) {
+        PageFormat pf = job.defaultPage();
+        Paper paper = new Paper();
+        paper.setSize(POS80_WIDTH_MM_POINTS, POS80_PAGE_HEIGHT_POINTS);
+        paper.setImageableArea(0, 0, POS80_WIDTH_MM_POINTS, POS80_PAGE_HEIGHT_POINTS);
+        pf.setPaper(paper);
+        return pf;
+    }
+
+    private int imprimirLogoTicket(Graphics2D g2d, int y, int ticketWidth) {
+        try {
+            Image logo = cargarLogoTicket();
+            if (logo == null) {
+                System.out.println("⚠ No se pudo cargar el logo del ticket de salida");
+                return y;
+            }
+
+            int logoWidth = 120;
+            int logoHeight = 60;
+            int logoX = TICKET_MARGIN_X + (ticketWidth - logoWidth) / 2;
+
+            g2d.drawImage(logo, logoX, y, logoWidth, logoHeight, null);
+            y += logoHeight + 10;
+        } catch (Exception ex) {
+            System.out.println("⚠ No se pudo dibujar el logo del ticket de salida");
+        }
+        return y;
+    }
+
+    private Image cargarLogoTicket() {
+        String[] rutasLogo = {
+                "/com/example/demoparck/img/logo_ticket.png",
+                "/com/img/logo_ticket.png",
+                "/com/example/demoparck/img/logo_tiket.png",
+                "/com/img/logo_tiket.png"
+        };
+
+        for (String ruta : rutasLogo) {
+            try {
+                java.net.URL recurso = getClass().getResource(ruta);
+                if (recurso != null) {
+                    BufferedImage original = javax.imageio.ImageIO.read(recurso);
+                    if (original != null) return oscurecerParaImpresion(original);
+                }
+            } catch (Exception ignored) {
+                // Intentar siguiente ruta
+            }
+        }
+        return null;
+    }
+
+    private BufferedImage oscurecerParaImpresion(BufferedImage original) {
+        BufferedImage salida = new BufferedImage(
+                original.getWidth(),
+                original.getHeight(),
+                BufferedImage.TYPE_INT_ARGB
+        );
+
+        for (int x = 0; x < original.getWidth(); x++) {
+            for (int y = 0; y < original.getHeight(); y++) {
+                int argb = original.getRGB(x, y);
+                int alpha = (argb >> 24) & 0xFF;
+                int r = (argb >> 16) & 0xFF;
+                int g = (argb >> 8) & 0xFF;
+                int b = argb & 0xFF;
+
+                r = (int) (r * 0.70);
+                g = (int) (g * 0.70);
+                b = (int) (b * 0.70);
+
+                int nuevo = (alpha << 24) | (r << 16) | (g << 8) | b;
+                salida.setRGB(x, y, nuevo);
+            }
+        }
+        return salida;
+    }
+
+    private int imprimirEncabezadoSalida(Graphics2D g2d, int y) {
+        g2d.setColor(Color.BLACK);
+        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_OFF);
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+
+        g2d.setFont(new Font("Monospaced", Font.BOLD, 12));
+        g2d.drawString("      TICKET DE SALIDA", TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+        g2d.setFont(new Font("Monospaced", Font.PLAIN, 11));
+        g2d.drawString("--------------------------", TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+        return y;
+    }
+
+    private int imprimirDatosSalida(
+            Graphics2D g2d,
+            String placa,
+            String tipoVehiculo,
+            String horaEntrada,
+            String horaSalida,
+            long minutos,
+            long horasCobradas,
+            long total,
+            int y
+    ) {
+        g2d.setFont(new Font("Monospaced", Font.BOLD, 12));
+        g2d.drawString("Placa: " + placa, TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+
+        g2d.setFont(new Font("Monospaced", Font.PLAIN, 11));
+        g2d.drawString("Tipo:  " + tipoVehiculo, TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+
+        g2d.drawString("Entrada:", TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+        g2d.drawString(horaEntrada, TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+
+        g2d.drawString("Salida:", TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+        g2d.drawString(horaSalida, TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+
+        g2d.drawString("Tiempo: " + minutos + " min (" + horasCobradas + "h)", TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+
+        g2d.setFont(new Font("Monospaced", Font.BOLD, 13));
+        g2d.drawString("TOTAL: $" + total, TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT + 6;
+
+        g2d.setFont(new Font("Monospaced", Font.PLAIN, 11));
+        g2d.drawString("--------------------------", TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+        return y;
+    }
+
+    private void imprimirPieSalida(Graphics2D g2d, int y) {
+        g2d.setFont(new Font("Monospaced", Font.BOLD, 12));
+        g2d.drawString("   Gracias por su visita", TICKET_MARGIN_X, y);
+        y += TICKET_LINE_HEIGHT;
+        g2d.setFont(new Font("Monospaced", Font.PLAIN, 11));
+        g2d.drawString("        ¡Vuelva pronto!", TICKET_MARGIN_X, y);
+    }
+
+    // ============================================================
     // ⬅ VOLVER AL DASHBOARD
     // ============================================================
     public void volverAlDashboard(ActionEvent event) {
@@ -276,9 +511,7 @@ public class SalidaController {
             // controller.cargarDatos();
 
             Scene scene = new Scene(root);
-            scene.getStylesheets().add(
-                    getClass().getResource("/styles/dashboard.css").toExternalForm()
-            );
+            com.example.demoparck.theme.AppTheme.applyTo(scene);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);

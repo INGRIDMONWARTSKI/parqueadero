@@ -1,5 +1,6 @@
 package com.example.demoparck;
 
+import com.example.demoparck.theme.AppTheme;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -20,11 +21,7 @@ public class HelloApplication extends Application {
             );
 
             Scene scene = new Scene(loader.load());
-
-            // 🔵 Aplicar CSS del login
-            scene.getStylesheets().add(
-                    HelloApplication.class.getResource("/styles/login.css").toExternalForm()
-            );
+            AppTheme.applyTo(scene);
 
             // 🔵 Configurar ventana
             stage.setTitle("Sistema de Parqueadero – Login");

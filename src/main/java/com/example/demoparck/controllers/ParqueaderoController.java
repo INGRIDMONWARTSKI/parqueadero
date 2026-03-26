@@ -2,6 +2,7 @@ package com.example.demoparck.controllers;
 
 import com.example.demoparck.App;
 import com.example.demoparck.services.ArduinoService;
+import com.example.demoparck.theme.AppTheme;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import org.controlsfx.control.ToggleSwitch;
 
 public class ParqueaderoController {
 
@@ -20,6 +22,7 @@ public class ParqueaderoController {
     // ================================
     @FXML private Label labelEstado;
     @FXML private Pane A1;   // Slot monitoreado por Arduino
+    @FXML private ToggleSwitch toggleTema;
 
     // ================================
     // 🔹 SERVICIO DEL ARDUINO
@@ -41,6 +44,8 @@ public class ParqueaderoController {
 
         // Slot inicia libre
         marcarLibre(A1);
+
+        AppTheme.bindToggleSwitch(toggleTema);
     }
 
 
@@ -143,9 +148,7 @@ public class ParqueaderoController {
             Parent root = loader.load();
 
             Scene scene = new Scene(root);
-            scene.getStylesheets().add(
-                    getClass().getResource("/styles/dashboard.css").toExternalForm()
-            );
+            com.example.demoparck.theme.AppTheme.applyTo(scene);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);

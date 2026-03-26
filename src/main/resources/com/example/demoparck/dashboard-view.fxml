@@ -4,122 +4,231 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import org.controlsfx.control.ToggleSwitch?>
 
-<BorderPane prefHeight="720" prefWidth="1280"
-            xmlns="http://javafx.com/javafx/25"
+<BorderPane xmlns="http://javafx.com/javafx/17.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.demoparck.controllers.DashboardController">
+            fx:controller="com.example.demoparck.controllers.DashboardController"
+            prefHeight="720"
+            prefWidth="1280"
+            styleClass="page-root root">
 
-    <!-- 🟦 BARRA SUPERIOR -->
+    <!-- TOPBAR -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="20"
-              style="-fx-background-color: #000066; -fx-padding: 18;">
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="topbar">
+            <padding>
+                <Insets bottom="10" left="20" right="20" top="10"/>
+            </padding>
 
-            <!-- LOGO -->
-            <ImageView fitHeight="71" fitWidth="66" preserveRatio="true">
+            <ImageView fitHeight="48" fitWidth="44" preserveRatio="true">
                 <image>
-                    <Image url="@img/neo%20park.png"/>
+                    <Image url="@img/neo park.png"/>
                 </image>
             </ImageView>
 
-            <!-- TEXTO NEOPARK -->
-            <Label text="  NeoPark "
-                   style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;">
+            <Label styleClass="topbar-title" text="NeoPark">
                 <padding>
-                    <Insets left="9"/>
+                    <Insets left="6"/>
                 </padding>
             </Label>
 
-            <!-- SEPARADOR PARA EMPUJAR EL BOTÓN A LA DERECHA -->
             <Region HBox.hgrow="ALWAYS"/>
 
-            <!-- 🔴 BOTÓN SALIR -->
-            <Button text="Salir"
-                    onAction="#salirDelSistema"
-                    styleClass="btnExit"
-                    prefWidth="110"/>
+            <HBox alignment="CENTER" spacing="10" styleClass="theme-switch-row">
+                <Label styleClass="theme-switch-label" />
+                <ToggleSwitch fx:id="toggleTema" styleClass="theme-toggle-switch"/>
+            </HBox>
+
+            <Button onAction="#cerrarSesion"
+                    prefHeight="34"
+                    prefWidth="140"
+                    styleClass="btnPrimary topbar-action-button"
+                    text="Cerrar sesión"/>
+
+            <Button onAction="#salirDelSistema"
+                    prefHeight="34"
+                    prefWidth="100"
+                    styleClass="btnExit topbar-action-button"
+                    text="Salir"/>
         </HBox>
     </top>
 
-    <!-- ===========================
-         CONTENIDO SIN SCROLL
-    ============================ -->
+    <!-- MAIN CONTENT -->
     <center>
-        <VBox alignment="TOP_CENTER" spacing="18" style="-fx-background-color: black;">
-            <padding>
-                <Insets top="25" left="40" right="40"/>
-            </padding>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="dashboard-scroll"
+                    vbarPolicy="AS_NEEDED">
 
-            <!-- ===========================
-                 TARJETAS
-            ============================ -->
-            <HBox alignment="CENTER" spacing="40">
+            <content>
+                <VBox alignment="TOP_CENTER"
+                      spacing="26"
+                      styleClass="content-container dashboard-body main-dashboard">
 
-                <VBox fx:id="cardTotales" alignment="CENTER" styleClass="card"
-                      prefWidth="220" prefHeight="105">
-                    <Label styleClass="card-title" text="Cupos Totales"/>
-                    <Label fx:id="lblCuposTotales" styleClass="card-number" text="25"/>
+                    <padding>
+                        <Insets bottom="40" left="36" right="36" top="22"/>
+                    </padding>
+
+                    <!-- METRICS -->
+                    <HBox alignment="CENTER" spacing="18" styleClass="metrics-container">
+
+                        <VBox fx:id="cardTotales"
+                              alignment="CENTER"
+                              prefHeight="118"
+                              prefWidth="200"
+                              spacing="8"
+                              styleClass="card futuristic-card metric-card">
+                            <Label styleClass="card-title" text="Cupos totales"/>
+                            <Label fx:id="lblCuposTotales" styleClass="card-number" text="30"/>
+                        </VBox>
+
+                        <VBox fx:id="cardOcupados"
+                              alignment="CENTER"
+                              prefHeight="118"
+                              prefWidth="200"
+                              spacing="8"
+                              styleClass="card futuristic-card metric-card">
+                            <Label styleClass="card-title" text="Ocupados"/>
+                            <Label fx:id="lblOcupados" styleClass="card-number" text="0"/>
+                        </VBox>
+
+                        <VBox fx:id="cardDisponibles"
+                              alignment="CENTER"
+                              prefHeight="118"
+                              prefWidth="200"
+                              spacing="8"
+                              styleClass="card futuristic-card metric-card metric-card-highlight">
+                            <Label styleClass="card-title" text="Disponibles"/>
+                            <Label fx:id="lblDisponibles" styleClass="card-number" text="0"/>
+                        </VBox>
+
+                        <VBox fx:id="cardPromedio"
+                              alignment="CENTER"
+                              prefHeight="118"
+                              prefWidth="200"
+                              spacing="6"
+                              styleClass="card futuristic-card metric-card">
+                            <Label styleClass="card-title" text="Promedio estadía"/>
+                            <Label fx:id="lblPromedioEstadia" styleClass="card-number" text="0 min"/>
+                            <ComboBox fx:id="cbRangoPromedio" prefWidth="140" promptText="Rango"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- ACTIONS -->
+                    <HBox alignment="CENTER" spacing="12" styleClass="actions-container">
+
+                        <Button fx:id="btnEntrada"
+                                onAction="#irEntrada"
+                                prefHeight="32"
+                                prefWidth="180"
+                                styleClass="btnPrimary futuristic-button action-button"
+                                text="Entrada vehículo"/>
+
+                        <Button fx:id="btnSalida"
+                                onAction="#irSalida"
+                                prefHeight="32"
+                                prefWidth="180"
+                                styleClass="btnPrimary futuristic-button action-button"
+                                text="Salida vehículo"/>
+
+                        <Button fx:id="btnUsuarios"
+                                onAction="#irUsuarios"
+                                prefHeight="32"
+                                prefWidth="130"
+                                styleClass="btnPrimary futuristic-button action-button"
+                                text="Usuarios"/>
+
+                        <Button fx:id="btnReportes"
+                                onAction="#irReportes"
+                                prefHeight="32"
+                                prefWidth="130"
+                                styleClass="btnPrimary futuristic-button action-button"
+                                text="Reportes"/>
+
+                        <Button fx:id="btnParqueadero"
+                                onAction="#irParqueadero"
+                                prefHeight="32"
+                                prefWidth="220"
+                                styleClass="btnPrimary futuristic-button action-button"
+                                text="Estado del parqueadero"/>
+                    </HBox>
+
+                    <!-- MAP PANEL -->
+                    <VBox alignment="TOP_CENTER"
+                          spacing="14"
+                          styleClass="map-panel futuristic-panel">
+
+                        <padding>
+                            <Insets bottom="22" left="24" right="24" top="20"/>
+                        </padding>
+
+                        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="map-header map-tabs-row">
+                            <Label styleClass="map-title" text="Mapa del parqueadero"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <HBox alignment="CENTER_RIGHT" spacing="6" styleClass="map-tab-group">
+                                <ToggleButton fx:id="tabBtnCarros"
+                                              selected="true"
+                                              styleClass="tab-button"
+                                              text="Carros"/>
+                                <ToggleButton fx:id="tabBtnMotos"
+                                              styleClass="tab-button"
+                                              text="Motos"/>
+                            </HBox>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="map-legend">
+                            <HBox alignment="CENTER" spacing="8">
+                                <Region styleClass="legend-libre-square"/>
+                                <Label styleClass="legend-label" text="Libre"/>
+                            </HBox>
+                            <HBox alignment="CENTER" spacing="8">
+                                <Region styleClass="legend-ocupado-square"/>
+                                <Label styleClass="legend-label" text="Ocupado"/>
+                            </HBox>
+                        </HBox>
+
+                        <StackPane minHeight="300" prefHeight="380" styleClass="map-stack-pane">
+
+                            <VBox fx:id="layerMapCarros"
+                                  alignment="CENTER"
+                                  styleClass="map-grid-layer">
+                                <GridPane fx:id="gridCarros"
+                                          alignment="CENTER"
+                                          hgap="14"
+                                          styleClass="parking-grid"
+                                          vgap="14"/>
+                            </VBox>
+
+                            <VBox fx:id="layerMapMotos"
+                                  alignment="CENTER"
+                                  managed="false"
+                                  styleClass="map-grid-layer"
+                                  visible="false">
+                                <GridPane fx:id="gridMotos"
+                                          alignment="CENTER"
+                                          hgap="14"
+                                          styleClass="parking-grid"
+                                          vgap="14"/>
+                            </VBox>
+                        </StackPane>
+
+                        <Label fx:id="lblActualizado"
+                               styleClass="map-actualizado update-label"
+                               text="Actualizado: --"/>
+                    </VBox>
                 </VBox>
-
-                <VBox fx:id="cardOcupados" alignment="CENTER" styleClass="card"
-                      prefWidth="220" prefHeight="105">
-                    <Label styleClass="card-title" text="Ocupados"/>
-                    <Label fx:id="lblOcupados" styleClass="card-number" text="4"/>
-                </VBox>
-
-                <VBox fx:id="cardDisponibles" alignment="CENTER" styleClass="card"
-                      prefWidth="220" prefHeight="105">
-                    <Label styleClass="card-title" text="Disponibles"/>
-                    <Label fx:id="lblDisponibles" styleClass="card-number" text="21"/>
-                </VBox>
-
-                <VBox fx:id="cardPromedio" alignment="CENTER" styleClass="card"
-                      prefWidth="220" prefHeight="105">
-                    <Label styleClass="card-title" text="Promedio Estadia"/>
-                    <Label fx:id="lblPromedioEstadia" styleClass="card-number" text="0 min"/>
-                    <ComboBox fx:id="cbRangoPromedio" prefWidth="140" promptText="Rango"/>
-                </VBox>
-
-            </HBox>
-
-            <!-- ===========================
-                 BOTONES DE ACCIÓN
-            ============================ -->
-            <HBox alignment="CENTER" spacing="25" style="-fx-padding: 8 0 8 0;">
-                <Button fx:id="btnEntrada" onAction="#irEntrada" styleClass="btnPrimary" text="Entrada Vehículo"/>
-                <Button fx:id="btnSalida" onAction="#irSalida" styleClass="btnPrimary" text="Salida Vehículo"/>
-                <Button fx:id="btnUsuarios" onAction="#irUsuarios" styleClass="btnPrimary" text="Usuarios"/>
-                <Button fx:id="btnReportes" onAction="#irReportes" styleClass="btnPrimary" text="Reportes"/>
-                <Button fx:id="btnParqueadero" onAction="#irParqueadero" styleClass="btnPrimary" text="Estado del Parqueadero"/>
-            </HBox>
-
-            <!-- ===========================
-                 MAPAS
-            ============================ -->
-            <HBox alignment="CENTER" spacing="60">
-
-                <VBox alignment="CENTER" prefWidth="420" prefHeight="290"
-                      spacing="20" styleClass="card3D">
-                    <Label styleClass="card-title" text="Mapa – Carros"/>
-                    <GridPane fx:id="gridCarros" alignment="CENTER" hgap="14" vgap="14"/>
-                </VBox>
-
-                <VBox alignment="CENTER" prefWidth="420" prefHeight="290"
-                      spacing="20" styleClass="card3D">
-                    <Label styleClass="card-title" text="Mapa – Motos"/>
-                    <GridPane fx:id="gridMotos" alignment="CENTER" hgap="14" vgap="14"/>
-                </VBox>
-
-            </HBox>
-
-        </VBox>
+            </content>
+        </ScrollPane>
     </center>
 
 </BorderPane>

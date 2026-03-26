@@ -14,138 +14,108 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import org.controlsfx.control.ToggleSwitch?>
 
-<BorderPane prefHeight="720.0" prefWidth="1100.0"
-            style="-fx-background-color: black;"
-            xmlns="http://javafx.com/javafx/25"
+<BorderPane xmlns="http://javafx.com/javafx/17.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.demoparck.controllers.UsuariosController">
+            fx:controller="com.example.demoparck.controllers.UsuariosController"
+            prefHeight="720"
+            prefWidth="1200"
+            styleClass="page-root root">
 
-    <!-- ======================================================
-         🔵 BARRA SUPERIOR
-    ====================================================== -->
+    <!-- TOPBAR -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: black;">
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="topbar">
             <padding>
-                <Insets bottom="20" left="20" right="20" top="20" />
+                <Insets bottom="10" left="20" right="20" top="10"/>
             </padding>
 
-            <!-- LOGO -->
-            <ImageView fitHeight="85.0" fitWidth="112.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="48" fitWidth="44" preserveRatio="true">
                 <image>
-                    <Image url="@img/neo%20park.png" />
+                    <Image url="@img/neo park.png"/>
                 </image>
             </ImageView>
 
-            <Label text="Gestión de Usuarios"
-                   style="-fx-font-size: 28; -fx-font-weight:bold; -fx-text-fill:#0d47a1;" />
+            <Label styleClass="topbar-title" text="Gestión de usuarios"/>
 
-            <Region HBox.hgrow="ALWAYS" />
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER" spacing="10" styleClass="theme-switch-row">
+                <Label styleClass="theme-switch-label" text=""/>
+                <ToggleSwitch fx:id="toggleTema" styleClass="theme-toggle-switch"/>
+            </HBox>
         </HBox>
     </top>
 
-    <!-- ======================================================
-         🔵 CONTENIDO CENTRAL
-    ====================================================== -->
+    <!-- MAIN CONTENT -->
     <center>
-        <HBox spacing="40">
+        <HBox spacing="28" styleClass="content-container usuarios-layout">
             <padding>
-                <Insets bottom="30" left="30" right="30" top="30" />
+                <Insets bottom="28" left="28" right="28" top="24"/>
             </padding>
 
-            <!-- ======================================================
-                 📌 FORMULARIO – TARJETA WEISS PRO
-            ====================================================== -->
-            <VBox prefWidth="380" spacing="22" styleClass="card3D">
+            <!-- FORM CARD -->
+            <VBox maxWidth="400"
+                  minWidth="320"
+                  prefWidth="380"
+                  spacing="18"
+                  styleClass="card3D form-card">
 
-                <Label text="Registrar / Editar Usuario" styleClass="cardTitle" textFill="WHITE" />
+                <padding>
+                    <Insets bottom="24" left="22" right="22" top="24"/>
+                </padding>
 
-                <VBox spacing="12">
+                <Label styleClass="section-title" text="Registrar o editar usuario"/>
 
-                    <Label text="Usuario:" style="-fx-text-fill: white;" />
+                <VBox spacing="12" styleClass="form-section">
+                    <Label styleClass="form-label" text="Usuario"/>
                     <TextField fx:id="txtUsuario"
-                               prefWidth="260"
-                               promptText="Ingrese usuario"
-                               styleClass="text-field" />
+                               promptText="Nombre de usuario"
+                               styleClass="text-field"/>
 
-                    <Label text="Contraseña:" style="-fx-text-fill: white;" />
+                    <Label styleClass="form-label" text="Contraseña"/>
                     <PasswordField fx:id="txtClave"
-                                   prefWidth="260"
-                                   promptText="Ingrese contraseña"
-                                   styleClass="text-field" />
+                                   promptText="Contraseña"
+                                   styleClass="password-field"/>
 
-                    <Label text="Rol:" style="-fx-text-fill: white;" />
-                    <ComboBox fx:id="cmbRol"
-                              prefWidth="260"
-                              styleClass="combo-box" />
+                    <Label styleClass="form-label" text="Rol"/>
+                    <ComboBox fx:id="cmbRol" styleClass="combo-box"/>
                 </VBox>
 
-                <!-- BOTONES PRINCIPALES -->
-                <HBox spacing="15">
-                    <Button text="Guardar"
-                            onAction="#guardarUsuario"
-                            styleClass="btnPrimary" />
-
-                    <!-- 🔥 ELIMINAR ROJO NEÓN -->
-                    <Button text="Eliminar"
-                            onAction="#eliminarUsuario"
-                            style="
-                                -fx-background-color: linear-gradient(to right, #4a0000, #b30000);
-                                -fx-text-fill: white;
-                                -fx-font-size: 15px;
-                                -fx-font-weight: bold;
-                                -fx-background-radius: 18;
-                                -fx-padding: 10 18;
-                                -fx-effect: dropshadow(gaussian, #ff3333, 10, 0.25, 0, 0);
-                            " />
+                <HBox spacing="12" styleClass="action-section">
+                    <Button onAction="#guardarUsuario"
+                            styleClass="btnPrimary action-button"
+                            text="Guardar"/>
+                    <Button onAction="#eliminarUsuario"
+                            styleClass="danger-button action-button"
+                            text="Eliminar"/>
                 </HBox>
 
-                <!-- BOTÓN ATRÁS NEÓN -->
-                <Button text="⟵  Atrás"
-                        onAction="#volverAlDashboard"
-                        style="
-                            -fx-background-color: linear-gradient(to right, #0a2a43, #003f7f);
-                            -fx-text-fill: white;
-                            -fx-font-size: 15px;
-                            -fx-font-weight: bold;
-                            -fx-background-radius: 18;
-                            -fx-padding: 10 18;
-                            -fx-effect: dropshadow(gaussian, #00aaff, 10, 0.25, 0, 0);
-                        " />
-
+                <Button onAction="#volverAlDashboard"
+                        styleClass="secondary-button action-button"
+                        text="Volver"/>
             </VBox>
 
-            <!-- ======================================================
-                 📌 TABLA DE USUARIOS (DARK MODE + NEÓN)
-            ====================================================== -->
-            <VBox prefWidth="700" spacing="15" VBox.vgrow="ALWAYS">
+            <!-- TABLE SECTION -->
+            <VBox HBox.hgrow="ALWAYS"
+                  minWidth="400"
+                  spacing="12"
+                  styleClass="table-section">
 
-                <Label text="Lista de Usuarios"
-                       style="-fx-font-size: 22; -fx-font-weight:bold; -fx-text-fill:#0d47a1;" />
+                <Label styleClass="section-title" text="Lista de usuarios"/>
 
-                <TableView fx:id="tablaUsuarios"
-                           prefHeight="362.0"
-                           prefWidth="660.0"
-                           VBox.vgrow="ALWAYS"
-                           style="
-                               -fx-background-color: #0b0b0b;
-                               -fx-border-color: #0040ff;
-                               -fx-border-width: 2;
-                           ">
-
-                    <columns>
-                        <TableColumn fx:id="colUsuario"
-                                     prefWidth="350"
-                                     text="Usuario" />
-                        <TableColumn fx:id="colRol"
-                                     prefWidth="250"
-                                     text="Rol" />
-                    </columns>
-
-                </TableView>
-
+                <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="tablaUsuarios"
+                               prefHeight="320"
+                               styleClass="table-view"
+                               VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colUsuario" prefWidth="260" text="Usuario"/>
+                            <TableColumn fx:id="colRol" prefWidth="200" text="Rol"/>
+                        </columns>
+                    </TableView>
+                </VBox>
             </VBox>
-
         </HBox>
     </center>
 

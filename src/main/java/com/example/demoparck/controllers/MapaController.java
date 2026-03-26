@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 
 import java.sql.Connection;
@@ -18,38 +19,47 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+/** Mapa dinámico del parqueadero: cupos en código; estilo Tesla vía CSS (tesla-slot*). */
 public class MapaController {
 
     private final GridPane gridCarros;
     private final GridPane gridMotos;
 
-    private static final int CUPOS_CARROS = 20;
-    private static final int CUPOS_MOTOS = 5;
+    private static final int CUPOS_CARROS = 24;
+    private static final int CUPOS_MOTOS = 6;
 
-    // Puesto → idEntrada
-    private Map<String, Integer> mapaPuestos = new HashMap<>();
+    private static final int COLUMNAS_CARROS = 8;
+    private static final int FILAS_CARROS = 3;
+
+    private static final int COLUMNAS_MOTOS = 3;
+    private static final int FILAS_MOTOS = 2;
+
+    /** Puesto → id entrada activa */
+    private final Map<String, Integer> mapaPuestos = new HashMap<>();
 
     public MapaController(GridPane gridCarros, GridPane gridMotos) {
         this.gridCarros = gridCarros;
-        this.gridMotos  = gridMotos;
+        this.gridMotos = gridMotos;
     }
 
-    // =================================================
-    // 🔄 CARGAR MAPA COMPLETO
-    // =================================================
     public void cargarMapa() {
-
         mapaPuestos.clear();
         gridCarros.getChildren().clear();
         gridMotos.getChildren().clear();
 
-        // Obtener entradas activas con puesto asignado
+        cargarEntradasActivas();
+        configurarGrid();
+        dibujarCarros();
+        dibujarMotos();
+    }
+
+    private void cargarEntradasActivas() {
         String sql = """
             SELECT id, puesto
             FROM entradas
             WHERE puesto IS NOT NULL
             AND id NOT IN (SELECT entrada_id FROM salidas)
-        """;
+            """;
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql);
@@ -62,108 +72,125 @@ public class MapaController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
 
-        // -------------------------
-        // 🅿 Dibujar CARROS
-        // -------------------------
-        int columnasCarros = 4;
+    private void configurarGrid() {
+        gridCarros.setAlignment(Pos.CENTER);
+        gridMotos.setAlignment(Pos.CENTER);
+        gridCarros.setHgap(16);
+        gridCarros.setVgap(16);
+        gridMotos.setHgap(16);
+        gridMotos.setVgap(16);
+        ensureStyleClass(gridCarros, "tesla-grid");
+        ensureStyleClass(gridMotos, "tesla-grid");
+    }
 
-        for (int i = 1; i <= CUPOS_CARROS; i++) {
-
-            String puesto = "C" + String.format("%02d", i);
-            int row = (i - 1) / columnasCarros;
-            int col = (i - 1) % columnasCarros;
-
-            StackPane slot = crearSlot(
-                    puesto,
-                    "CARRO",
-                    mapaPuestos.containsKey(puesto)
-            );
-
-            gridCarros.add(slot, col, row);
-        }
-
-        // -------------------------
-        // 🏍 Dibujar MOTOS
-        // -------------------------
-        for (int i = 1; i <= CUPOS_MOTOS; i++) {
-
-            String puesto = "M" + String.format("%02d", i);
-
-            StackPane slot = crearSlot(
-                    puesto,
-                    "MOTO",
-                    mapaPuestos.containsKey(puesto)
-            );
-
-            gridMotos.add(slot, 0, i - 1);
+    private static void ensureStyleClass(GridPane grid, String styleClass) {
+        if (!grid.getStyleClass().contains(styleClass)) {
+            grid.getStyleClass().add(styleClass);
         }
     }
 
-    // =================================================
-    // 🎴 CREAR SLOT (con animación)
-    // =================================================
-    private StackPane crearSlot(String id, String tipo, boolean ocupado) {
+    private void dibujarCarros() {
+        int n = 1;
+        for (int fila = 0; fila < FILAS_CARROS; fila++) {
+            for (int col = 0; col < COLUMNAS_CARROS; col++) {
+                if (n > CUPOS_CARROS) {
+                    return;
+                }
+                String puesto = "C" + String.format("%02d", n);
+                boolean ocupado = mapaPuestos.containsKey(puesto);
+                StackPane slot = crearSlot(puesto, "CARRO", ocupado);
+                gridCarros.add(slot, col, fila);
+                n++;
+            }
+        }
+    }
 
+    private void dibujarMotos() {
+        int n = 1;
+        for (int fila = 0; fila < FILAS_MOTOS; fila++) {
+            for (int col = 0; col < COLUMNAS_MOTOS; col++) {
+                if (n > CUPOS_MOTOS) {
+                    return;
+                }
+                String puesto = "M" + String.format("%02d", n);
+                boolean ocupado = mapaPuestos.containsKey(puesto);
+                StackPane slot = crearSlot(puesto, "MOTO", ocupado);
+                gridMotos.add(slot, col, fila);
+                n++;
+            }
+        }
+    }
+
+    private StackPane crearSlot(String id, String tipo, boolean ocupado) {
         StackPane box = new StackPane();
         box.setAlignment(Pos.CENTER);
-        box.setMinSize(60, 60);
+        box.setMinSize(86, 86);
+        box.setPrefSize(86, 86);
+        box.setMaxSize(86, 86);
 
-        String icono = tipo.equals("CARRO") ? "🚙" : "🏍";
-        String color = ocupado ? "#ff3b3b" : "#2061fa";
+        String tipoTxt = "CARRO".equals(tipo) ? "Carro" : "Moto";
 
-        Label lbl = new Label(icono + " " + id);
-        lbl.setStyle("-fx-text-fill: white; -fx-font-weight: bold;");
-
-        box.setStyle(
-                "-fx-background-color:" + color + ";" +
-                        "-fx-background-radius: 12;" +
-                        "-fx-effect: dropshadow(gaussian,rgba(0,0,0,0.35),10,0.3,0,4);"
+        box.getStyleClass().addAll(
+                "tesla-slot",
+                "slot",
+                ocupado ? "tesla-slot-occupied" : "tesla-slot-available"
         );
 
-        // Tooltip
-        Tooltip.install(box,
+        Label lbl = new Label(tipoTxt + "\n" + id);
+        lbl.setAlignment(Pos.CENTER);
+        lbl.setWrapText(true);
+        lbl.setTextAlignment(TextAlignment.CENTER);
+        lbl.getStyleClass().add("tesla-slot-label");
+
+        Tooltip.install(
+                box,
                 new Tooltip(
-                        tipo + "\n" + id + "\n" +
-                                (ocupado ? "OCUPADO" : "LIBRE")
+                        tipoTxt + "\n" + id + "\n" + (ocupado ? "Ocupado" : "Libre")
                 )
         );
 
-        // Animación al cargar
-        ScaleTransition st = new ScaleTransition(Duration.millis(300), box);
-        st.setFromX(0.8);
-        st.setFromY(0.8);
-        st.setToX(1);
-        st.setToY(1);
-        st.play();
+        ScaleTransition appear = new ScaleTransition(Duration.millis(280), box);
+        appear.setFromX(0.92);
+        appear.setFromY(0.92);
+        appear.setToX(1.0);
+        appear.setToY(1.0);
+        appear.play();
 
-        box.getChildren().add(lbl);
+        ScaleTransition hoverIn = new ScaleTransition(Duration.millis(120), box);
+        double hoverScale = ocupado ? 1.03 : 1.06;
+        hoverIn.setToX(hoverScale);
+        hoverIn.setToY(hoverScale);
 
-        // Click escucha para mostrar info
+        ScaleTransition hoverOut = new ScaleTransition(Duration.millis(120), box);
+        hoverOut.setToX(1.0);
+        hoverOut.setToY(1.0);
+
+        box.setOnMouseEntered(e -> hoverIn.playFromStart());
+        box.setOnMouseExited(e -> hoverOut.playFromStart());
         box.setOnMouseClicked(e -> mostrarInfo(id));
 
+        box.getChildren().add(lbl);
         return box;
     }
 
-    // =================================================
-    // ℹ MOSTRAR INFO DEL VEHÍCULO
-    // =================================================
     private void mostrarInfo(String puestoId) {
-
         if (!mapaPuestos.containsKey(puestoId)) {
-            new Alert(Alert.AlertType.INFORMATION,
-                    "Este puesto está disponible.")
-                    .show();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setHeaderText("Puesto " + puestoId);
+            alert.setContentText("Este puesto está disponible.");
+            alert.show();
             return;
         }
 
         int entradaId = mapaPuestos.get(puestoId);
 
         String sql = """
-        SELECT placa, tipo, fecha_hora
-        FROM entradas
-        WHERE id = ?
-    """;
+            SELECT placa, tipo, fecha_hora
+            FROM entradas
+            WHERE id = ?
+            """;
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -172,7 +199,6 @@ public class MapaController {
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
-
                 String placa = rs.getString("placa");
                 String tipo = rs.getString("tipo");
                 Timestamp hora = rs.getTimestamp("fecha_hora");
@@ -182,12 +208,12 @@ public class MapaController {
                         LocalDateTime.now()
                 ).toMinutes() - 300;
 
-// Evitar números negativos
-                if (minutos < 0) minutos = 0;
-
+                if (minutos < 0) {
+                    minutos = 0;
+                }
 
                 Alert info = new Alert(Alert.AlertType.INFORMATION);
-                info.setHeaderText("Puesto " + puestoId + " – Ocupado");
+                info.setHeaderText("Puesto " + puestoId + " · Ocupado");
                 info.setContentText(
                         "Entrada ID: " + entradaId +
                                 "\nTipo: " + tipo +

@@ -1,6 +1,8 @@
 module com.example.demoparck {
     requires javafx.controls;
     requires javafx.fxml;
+    requires org.controlsfx.controls;
+    requires java.prefs;
     requires java.sql;
     requires java.desktop;
     requires com.google.zxing;
